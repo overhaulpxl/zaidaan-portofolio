@@ -1,3 +1,5 @@
+import { ScrollWords } from "@/components/motion/scroll-letters";
+import "./tools.css";
 import type { ComponentType } from "react";
 import {
   SiBlender,
@@ -130,25 +132,31 @@ export function ToolsSection() {
   return (
     <section id="tools" className="w-full px-[5vw] py-14 lg:py-24 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
       <div>
-        <div className="lg:sticky lg:top-[34svh]">
+        <div className="lg:sticky lg:top-28">
           <p className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] mb-4 uppercase tracking-widest">CHAPTER 05 / TOOLS</p>
-          <h2 className="font-['Montserrat'] text-[clamp(44px,5.4vw,80px)] font-black text-black tracking-[-0.03em] uppercase leading-[1]">
-            TOOLS &amp;<br /> PROGRAMS
+          <h2 data-scroll-heading className="font-['Montserrat'] text-[clamp(44px,5.4vw,80px)] font-black text-black tracking-[-0.03em] uppercase leading-[1]">
+            <ScrollWords text="TOOLS & PROGRAMS" />
           </h2>
+          <div className="tool-stage" aria-hidden="true">
+            {orderedGroups.flatMap((group) => group.tools).map((tool) => {
+              const Icon = toolIcons[tool.iconKey];
+              return <span key={tool.name} data-tool-icon={tool.name}><Icon /></span>;
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-black lg:mr-[3vw]">
+      <div className="lg:mr-[3vw]">
         {orderedGroups.map((group) => (
-          <div key={group.title} className="border-b border-black py-10 lg:py-14">
-            <h3 data-focus-weight className="font-['Montserrat'] text-[clamp(26px,3vw,44px)] font-black text-black uppercase leading-[1.05] tracking-[-0.02em] mb-7">{group.title}</h3>
-            <ul className="grid grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-5 font-['Inter'] text-[15px] md:text-[17px] text-[#1a1c1c]">
-              {[...group.tools].sort((a, b) => a.sortOrder - b.sortOrder).map((tool) => {
+          <div key={group.title} className="tool-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.tools.map((tool) => {
                 const Icon = toolIcons[tool.iconKey];
                 return (
-                  <li key={tool.name} className="view-rise flex min-w-0 items-center gap-3">
-                    <Icon className="size-6 md:size-7 shrink-0" aria-hidden />
-                    <span className="min-w-0 leading-tight">{tool.name}</span>
+                  <li key={tool.name} data-tool={tool.name}>
+                    <span className="tool-inline" aria-hidden="true"><Icon /></span>
+                    <span>{tool.name}</span>
                   </li>
                 );
               })}

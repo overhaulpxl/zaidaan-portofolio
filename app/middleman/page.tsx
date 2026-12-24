@@ -126,7 +126,7 @@ export default async function MiddlemanPage() {
               data-archive-desc
               className="font-['Inter'] text-[15px] md:text-[17px] text-[#2c2d2e] max-w-2xl leading-relaxed"
             >
-              Every image in this archive is direct evidence from completed middleman (escrow) transactions coordinated by Zaidaan Zalfaa — known on Discord as blur — covering Indonesian domestic services and international cross-border trades. Buyer–seller communications, payment proofs, and account handovers are thoroughly verified before release.
+              <span className="drift-out block">Every image in this archive is direct evidence from completed middleman (escrow) transactions coordinated by Zaidaan Zalfaa — known on Discord as blur — covering Indonesian domestic services and international cross-border trades. Buyer–seller communications, payment proofs, and account handovers are thoroughly verified before release.</span>
             </p>
           </div>
 

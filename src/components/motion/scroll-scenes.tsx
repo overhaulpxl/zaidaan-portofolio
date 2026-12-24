@@ -38,6 +38,17 @@ export function ScrollScenes() {
     const tabs = stage ? all(stage, "[data-skill-tab]") : [];
     const headings = all(document, "[data-scroll-heading]").map((heading) => ({ heading, letters: all(heading, "[data-letter]") }));
     const nearRows = document.getElementsByClassName("near-row") as HTMLCollectionOf<HTMLElement>;
+    const tools = all(document, "[data-tool]");
+    const toolIcons = all(document, "[data-tool-icon]");
+    let shownTool = -1;
+    const showTool = (current: number) => {
+      if (current === shownTool) return;
+      shownTool = current;
+      toolIcons.forEach((icon, index) => {
+        icon.toggleAttribute("data-active", index === current);
+        icon.toggleAttribute("data-passed", index < current);
+      });
+    };
     const focusTitles = all(document, "[data-focus-weight]");
     const edu = document.querySelector<HTMLElement>("[data-edu-stage]");
     const eduTrack = edu?.querySelector<HTMLElement>("[data-edu-track]");
@@ -61,7 +72,7 @@ export function ScrollScenes() {
 
     // Weight changes would reflow the word, so every letter keeps the width of its heaviest form.
     const lockWidths = () => {
-      const letters = [...heroLetters.flat(), ...contactLetters, ...headings.flatMap(({ letters: title }) => title)];
+      const letters = [...heroLetters.flat(), ...contactLetters, ...headings.flatMap(({ letters: title }) => title), ...wordmarkLetters];
       letters.forEach((letter) => {
         weights.delete(letter);
         letter.style.width = "";
@@ -80,11 +91,21 @@ export function ScrollScenes() {
     };
 
     // Every box is measured once, before anything is written, so a frame costs one layout.
-    const watched = [...new Set([hero, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
+    const watched = [...new Set([hero, wordmark, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...tools, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
       .filter((element) => element !== null);
     let boxes = new Map<Element, DOMRect>();
     const readBoxes = () => { boxes = new Map([...watched, ...nearRows].map((element) => [element, element.getBoundingClientRect()])); };
     const boxOf = (element: Element) => boxes.get(element) ?? element.getBoundingClientRect();
+
+    // Letters under the pointer thin out, in every large title.
+    const smooth = (near: number) => near * near * (3 - 2 * near);
+    const pointerThin = (letters: HTMLElement[], area: DOMRect) => {
+      if (pointerX < area.left - 200 || pointerX > area.right + 200 || pointerY < area.top - 200 || pointerY > area.bottom + 200) return null;
+      return letters.map((letter) => {
+        const box = letter.getBoundingClientRect();
+        return smooth(clamp(1 - Math.hypot(pointerX - box.left - box.width / 2, pointerY - box.top - box.height / 2) / 200));
+      });
+    };
 
     const renderChrome = () => {
       // The fixed header and chapter marker sit on whatever is behind them.
@@ -112,8 +133,8 @@ export function ScrollScenes() {
       const heroRect = hero ? boxOf(hero) : undefined;
       if (heroRect && heroRect.bottom > 0 && heroLines.length) {
         // Done by the time the name reaches the header.
-        const nameTop = heroLines[0].parentElement!.getBoundingClientRect().top - heroRect.top;
-        const progress = clamp(-heroRect.top / Math.max(120, nameTop - 40));
+        const nameTop = heroLines[0].parentElement!.getBoundingClientRect().top + scrollY;
+        const progress = clamp(scrollY / Math.max(200, nameTop - 40));
         heroLines.forEach((line, lineIndex) => {
           line.style.transform = `translate3d(${(progress * (lineIndex ? 14 : -5)).toFixed(2)}vw,0,0)`;
           const letters = heroLetters[lineIndex];
@@ -203,7 +224,8 @@ export function ScrollScenes() {
         const rect = boxOf(heading);
         if (rect.top > viewport * 1.2 || rect.bottom < -viewport) return;
         const progress = clamp((viewport - rect.top) / (viewport * 0.55));
-        letters.forEach((letter, index) => setWeight(letter, progress * 2 - index / letters.length));
+        const thin = pointerThin(letters, rect);
+        letters.forEach((letter, index) => setWeight(letter, Math.min(progress * 2 - index / letters.length, 1 - (thin?.[index] ?? 0))));
       });
 
       // Reviews: the one at reading height steps forward.
@@ -221,6 +243,19 @@ export function ScrollScenes() {
         setWeight(title, 1 - 0.75 * clamp(distance));
       });
 
+      // 05: the tool at reading height is heavy and its icon fills the frame.
+      let nearest = 0;
+      let nearestDistance = Infinity;
+      tools.forEach((tool, index) => {
+        const rect = boxOf(tool);
+        const distance = Math.abs(rect.top + rect.height / 2 - viewport / 2);
+        if (distance < nearestDistance) [nearest, nearestDistance] = [index, distance];
+        const near = clamp(1 - distance / (viewport * 0.26));
+        if (near > 0 || tool.style.getPropertyValue("--near") !== "0.000") tool.style.setProperty("--near", near.toFixed(3));
+        setWeight(tool, 0.1 + 0.9 * near);
+      });
+      if (tools.length) showTool(nearest);
+
       // 06: the scroll moves the years sideways.
       if (edu && eduTrack) {
         const total = clamp(-boxOf(edu).top / Math.max(1, boxOf(edu).height - viewport));
@@ -232,9 +267,11 @@ export function ScrollScenes() {
       // Footer: the name rises out of the edge of the page.
       if (wordmark) {
         const progress = clamp(1 - left / Math.max(1, wordmarkHeight * 1.4));
+        const thin = pointerThin(wordmarkLetters, boxOf(wordmark));
         wordmarkLetters.forEach((letter, index) => {
           const rise = clamp(progress * 1.8 - (index / wordmarkLetters.length) * 0.8);
           letter.style.transform = `translate3d(0,${((1 - rise) * 100).toFixed(1)}%,0)`;
+          setWeight(letter, 1 - (thin?.[index] ?? 0));
         });
       }
 
@@ -245,8 +282,9 @@ export function ScrollScenes() {
         // The page may run out of scroll before the section reaches the top.
         const travelled = viewport - rect.top;
         const progress = clamp(travelled / Math.min(viewport * 0.9, travelled + left));
+        const thin = pointerThin(contactLetters, rect);
         contactLetters.forEach((letter, index) => {
-          setWeight(letter, progress * 2 - index / contactLetters.length);
+          setWeight(letter, Math.min(progress * 2 - index / contactLetters.length, 1 - (thin?.[index] ?? 0)));
         });
       }
 
@@ -283,7 +321,12 @@ export function ScrollScenes() {
     const onPointer = (event: PointerEvent) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
-      if (hero && hero.getBoundingClientRect().bottom > 0) request();
+      request();
+    };
+
+    const onToolHover = (event: PointerEvent) => {
+      const index = tools.indexOf((event.target as HTMLElement).closest<HTMLElement>("[data-tool]")!);
+      if (index >= 0) showTool(index);
     };
 
     const onTab = (event: Event) => {
@@ -297,6 +340,8 @@ export function ScrollScenes() {
     addEventListener("scroll", request, { passive: true });
     addEventListener("resize", measure, { passive: true });
     if (finePointer) addEventListener("pointermove", onPointer, { passive: true });
+    const toolSection = document.getElementById("tools");
+    if (finePointer && !reduced) toolSection?.addEventListener("pointerover", onToolHover);
     stack?.addEventListener("focusin", onFocus);
     measure();
     document.fonts?.ready.then(measure);
@@ -305,6 +350,7 @@ export function ScrollScenes() {
       tabs.forEach((tab) => tab.removeEventListener("click", onTab));
       removeEventListener("scroll", request);
       removeEventListener("resize", measure);
+      toolSection?.removeEventListener("pointerover", onToolHover);
       stack?.removeEventListener("focusin", onFocus);
       removeEventListener("pointermove", onPointer);
       if (raf) cancelAnimationFrame(raf);

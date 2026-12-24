@@ -114,3 +114,32 @@ html:has(dialog[open]) { overflow: hidden; }
   .site-menu:hover a { color: #9a9a9a; }
   .site-menu a:is(:hover, :focus-visible) { color: #fff; font-variation-settings: "wght" 900; transform: translate3d(1rem, 0, 0); }
 }
+
+/* Everything that is only read in passing keeps drifting while it crosses the screen.
+   Uses `translate`, so it adds to the transforms of the entrances. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tool-group h3, .proof-filters > *, .work-filter, .edu-stage__text, #credentials aside li, #credentials ol li > span,
+    .work-panel:last-child .min-w-0, footer .drift {
+      animation: drift linear both; animation-timeline: view(); animation-range: cover;
+    }
+    @keyframes drift { from { translate: var(--dx, 0) var(--dy, 0); } to { translate: calc(var(--dx, 0px) * -1) calc(var(--dy, 0px) * -1); } }
+    .tool-group h3 { --dx: 2vw; }
+    .proof-filters > *, .work-filter { --dx: min(1vw, .75rem); }
+    .proof-filters > :nth-child(even) { --dx: max(-1vw, -.75rem); }
+    #credentials aside li { --dy: 1.25rem; }
+    #credentials ol li > span { --dy: 1.5rem; }
+    .work-panel:last-child .min-w-0 { --dy: 2.5rem; }
+    footer .drift { --dy: 1rem; }
+
+    /* What the first screen shows leaves sideways, one row after another. */
+    [data-hero-context] > div > div, [data-archive-rail] > div, .drift-out { animation: drift-out linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+    [data-hero-context] > div > div:nth-child(2), [data-archive-rail] > div:nth-child(2) { --out: 5vw; }
+    [data-hero-context] > div > div:nth-child(3), [data-archive-rail] > div:nth-child(3) { --out: 9vw; }
+    .drift-out { --out: -3vw; }
+    @keyframes drift-out { to { translate: var(--out, 2vw) 0; } }
+
+    .proof-image { animation: proof-drift linear both; animation-timeline: view(); animation-range: cover; }
+    @keyframes proof-drift { from { transform: translate3d(0, -3.5%, 0) scale(1.08); } to { transform: translate3d(0, 3.5%, 0) scale(1.08); } }
+  }
+}

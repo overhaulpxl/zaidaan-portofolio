@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="mt-auto w-full bg-black px-[5vw] text-white" data-zone="dark">
       <div className="py-8 md:py-12">
         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-12">
-          <div className="flex min-w-0 flex-col">
+          <div className="drift flex min-w-0 flex-col">
             <a href="#top" className="group flex items-center gap-3 hover:opacity-70 transition-opacity active:scale-95 cursor-pointer w-max" aria-label="Back to top">
               <svg className="size-5 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
                 <rect width="64" height="64" rx="14" fill="#000000" />
@@ -25,7 +25,7 @@ export function Footer() {
             <span className="mt-2 font-['Inter'] text-[14px] text-[#b8b8b8]">{siteConfig.location.label}</span>
           </div>
 
-          <nav aria-label="Footer links" className="flex max-w-full items-center gap-3">
+          <nav aria-label="Footer links" className="drift flex max-w-full items-center gap-3">
             <a href={siteConfig.socials.github} target="_blank" rel="me noopener noreferrer" aria-label="GitHub" title="GitHub" className={iconLinkClass}>
               <FaGithub className="size-5" aria-hidden="true" />
             </a>
@@ -43,7 +43,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="mt-8 font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#b8b8b8] md:mt-10">© {editionYear} Zaidaan Zalfaa</p>
+        <p className="drift mt-8 font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#b8b8b8] md:mt-10">© {editionYear} Zaidaan Zalfaa</p>
       </div>
       <div className="wordmark" data-wordmark aria-hidden="true"><ScrollLetters text="ZAIDAAN" /></div>
     </footer>

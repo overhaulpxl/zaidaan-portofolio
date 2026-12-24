@@ -104,9 +104,11 @@ export async function saveProjectAction(formData: FormData) {
     .map((f) => f.trim())
     .filter(Boolean);
 
-  const linkLabel = (formData.get("link_label") as string)?.trim();
-  const linkHref = (formData.get("link_href") as string)?.trim();
-  const links = linkHref ? [{ label: linkLabel || "Visit Link", href: linkHref }] : [];
+  const linkLabels = formData.getAll("link_label").map((label) => String(label).trim());
+  const links = formData
+    .getAll("link_href")
+    .map((href, index) => ({ label: linkLabels[index] || "Visit Link", href: String(href).trim() }))
+    .filter((link) => link.href);
 
   const payload = {
     slug,

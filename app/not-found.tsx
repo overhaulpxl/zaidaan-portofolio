@@ -30,12 +30,12 @@ export default function NotFound() {
               data-notfound-desc
               className="max-w-xl font-['Inter'] text-[15px] leading-relaxed text-[#5c5f60] md:text-[16px]"
             >
-              This page does not exist or has moved.
+              <span className="drift-out block">This page does not exist or has moved.</span>
             </p>
             <div data-notfound-action className="pt-4">
               <TransitionLink
                 href="/"
-                className="group inline-flex items-center justify-center gap-3 border border-black bg-black px-8 py-4 font-['Inter'] text-[13px] font-semibold uppercase tracking-widest text-white transition-all duration-200 hover:bg-white hover:text-black active:scale-[0.98]"
+                className="drift-out group inline-flex items-center justify-center gap-3 border border-black bg-black px-8 py-4 font-['Inter'] text-[13px] font-semibold uppercase tracking-widest text-white transition-all duration-200 hover:bg-white hover:text-black active:scale-[0.98]"
               >
                 <span className="inline-block transition-transform duration-200 group-hover:-translate-x-1.5" aria-hidden="true">&larr;</span>
                 <span>BACK TO HOME</span>

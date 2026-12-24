@@ -58,7 +58,7 @@ export function WorkArchiveClient({ initialProjects }: { initialProjects: Projec
           {projects.map((project) => {
             const media = mediaOf(project);
             return (
-              <article key={project.slug} data-slug={project.slug} data-reading={project === reading || undefined} onFocus={() => setReadingSlug(project.slug)}>
+              <article key={project.slug} className="near-row" data-slug={project.slug} data-reading={project === reading || undefined} onFocus={() => setReadingSlug(project.slug)}>
                 {media ? <Image className="work-index__inline" src={media.src} alt={media.alt} width={media.width} height={media.height} sizes="90vw" /> : null}
                 <h2>{project.title}</h2>
                 <p>{project.description}</p>

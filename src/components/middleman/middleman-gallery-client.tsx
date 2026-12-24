@@ -232,7 +232,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
         <button
           type="button"
           onClick={handleCopyDiscord}
-          className="flex items-center justify-between gap-4 border border-black p-5 text-left transition-colors hover:bg-black hover:text-white active:scale-[0.99] group"
+          className="view-rise flex items-center justify-between gap-4 border border-black p-5 text-left transition-colors hover:bg-black hover:text-white active:scale-[0.99] group"
           aria-label="Copy Discord username (blur)"
         >
           <div className="flex items-center gap-4">
@@ -266,7 +266,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           href={FACEBOOK_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-4 border border-black p-5 text-left transition-colors hover:bg-black hover:text-white active:scale-[0.99] group"
+          className="view-rise flex items-center justify-between gap-4 border border-black p-5 text-left transition-colors hover:bg-black hover:text-white active:scale-[0.99] group"
           aria-label="Visit Facebook Profile"
         >
           <div className="flex items-center gap-4">
@@ -287,7 +287,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
       </div>
 
       {/* Date Search Engine & Filter Bar */}
-      <div className="flex flex-col gap-6 border-t border-b border-black py-8">
+      <div className="proof-filters flex flex-col gap-6 border-t border-b border-black py-8">
         {/* Category Scope Chips */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-['Inter'] text-[12px] font-bold uppercase tracking-widest text-[#5c5f60] mr-2">
@@ -504,7 +504,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                       alt={`Transaction proof ${item.id} from ${dateDisplay}`}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105 select-none"
+                      className="proof-image object-cover transition-transform duration-300 group-hover:scale-105 select-none"
                       draggable={false}
                       onContextMenu={blockImageInteraction}
                       onDragStart={blockImageInteraction}
@@ -536,7 +536,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
 
       {/* Pagination / Load More */}
       {visibleCount < filteredItems.length && (
-        <div className="pt-8 text-center">
+        <div className="view-rise pt-8 text-center">
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}

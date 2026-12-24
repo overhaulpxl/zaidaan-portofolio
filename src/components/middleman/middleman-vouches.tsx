@@ -142,7 +142,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
         </ul>
       )}
       {!showAll && initialVouches.length > FIRST_PAGE ? (
-        <div className="pt-10 text-center">
+        <div className="view-rise pt-10 text-center">
           <button
             type="button"
             onClick={() => setShowAll(true)}
