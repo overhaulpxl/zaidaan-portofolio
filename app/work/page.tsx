@@ -5,7 +5,7 @@ import { WorkArchiveClient } from "@/components/projects/work-archive-client";
 import { fetchProjects } from "@/lib/supabase/data";
 import { siteConfig } from "@/content/site";
 
-const description = "Selected digital products, Discord bots, websites, automation projects, community systems, and transaction services by Zaidaan Zalfaa.";
+const description = "Selected websites, Discord bots, and games by Zaidaan Zalfaa.";
 const socialImageUrl = new URL("/work/opengraph-image", siteConfig.url).toString();
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const allProjects = await fetchProjects();
+  const publishedProjects = (await fetchProjects()).filter((project) => project.published);
 
   const workStructuredData = {
     "@context": "https://schema.org",
@@ -88,7 +88,7 @@ export default async function WorkPage() {
             </div>
           </div>
 
-          <div data-archive-content><WorkArchiveClient initialProjects={allProjects} /></div>
+          <div data-archive-content><WorkArchiveClient initialProjects={publishedProjects} /></div>
         </main>
         
         <Footer />

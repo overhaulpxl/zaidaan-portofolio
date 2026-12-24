@@ -13,6 +13,7 @@ const CATEGORIES: readonly ProjectFilterType[] = [
   "All",
   "Bots",
   "Websites",
+  "Games",
   "Services",
   "Automation",
   "Community Systems",
@@ -21,6 +22,9 @@ const CATEGORIES: readonly ProjectFilterType[] = [
 export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectFilterType>("All");
   const reduceMotion = useReducedMotion();
+  const categories = CATEGORIES.filter(
+    (category) => category === "All" || initialProjects.some((project) => project.filters?.includes(category)),
+  );
 
   const filteredProjects = useMemo(
     () => activeCategory === "All"
@@ -34,7 +38,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
       <div className="grid grid-cols-12 gap-6 md:gap-[2rem] mb-16 border-b border-[#dadada] pb-4">
         <div className="col-span-12 flex overflow-x-auto whitespace-nowrap gap-x-6 gap-y-4 pb-2 -mx-[5vw] px-[5vw] md:mx-0 md:px-0 no-scrollbar">
           <div className="flex gap-6 min-w-max">
-            {CATEGORIES.map((category) => (
+            {categories.map((category) => (
               <motion.button
                 key={category}
                 type="button"
@@ -78,7 +82,7 @@ export function WorkArchiveClient({ initialProjects }: WorkArchiveClientProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-[#dadada] pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-5 mt-auto">
+                <div className="border-t border-[#dadada] pt-4 flex flex-col sm:flex-row sm:flex-wrap justify-between items-start sm:items-end gap-5 mt-auto">
                   <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest">{project.technologies.join(" • ")}</span>
                   <div className="flex flex-wrap items-center gap-4">
                     {project.links?.map((link) => {

@@ -11,6 +11,7 @@ export type ProjectStatus =
 export type ProjectCategory =
   | "Bots"
   | "Websites"
+  | "Games"
   | "Services"
   | "Automation"
   | "Community Systems";
@@ -26,6 +27,7 @@ export type ProjectFilterType =
   | "All"
   | "Bots"
   | "Websites"
+  | "Games"
   | "Services"
   | "Automation"
   | "Community Systems";

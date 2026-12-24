@@ -29,7 +29,7 @@ export async function fetchProjects(): Promise<Project[]> {
       description: row.description,
       role: row.role,
       technologies: row.technologies || [],
-      featuredTechnologies: row.featured_technologies || [],
+      featuredTechnologies: row.featured_technologies?.length ? row.featured_technologies : undefined,
       year: row.year || undefined,
       featured: Boolean(row.featured),
       published: Boolean(row.published),
