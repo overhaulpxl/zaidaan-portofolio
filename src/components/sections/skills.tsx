@@ -1,3 +1,4 @@
+import { ScrollLetters } from "@/components/motion/scroll-letters";
 import type { CSSProperties } from "react";
 import { skillGroups } from "@/content/skills";
 import { SkillDiagram } from "./skill-diagram";
@@ -12,7 +13,7 @@ export function SkillsSection() {
       <div className="px-[5vw]">
         <div className="pb-10 lg:pb-14">
           <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] block mb-4 uppercase tracking-widest">CHAPTER 04 / SKILLS</span>
-          <h2 className="font-['Montserrat'] text-[48px] lg:text-[80px] font-black text-black uppercase leading-[1] tracking-[-0.02em]">SKILLS</h2>
+          <h2 data-scroll-heading className="font-['Montserrat'] text-[48px] lg:text-[80px] font-black text-black uppercase leading-[1] tracking-[-0.02em]"><ScrollLetters text="SKILLS" /></h2>
         </div>
       </div>
 

@@ -68,7 +68,7 @@ export function ContactSection({
                 <h3 className="font-['Montserrat'] text-[32px] md:text-[40px] font-black flex items-center gap-4 uppercase tracking-tight leading-none">WHATSAPP</h3>
                 <svg className="w-8 h-8 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform duration-300 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="5 5 19 5 19 19"></polyline></svg>
               </div>
-              <p className="font-['Inter'] text-[14px] font-bold uppercase tracking-widest text-[#5c5f60] md:opacity-60 group-hover:px-4 md:group-hover:px-0 transition-all duration-300">Message Directly</p>
+              <p className="font-['Inter'] text-[14px] font-bold uppercase tracking-widest text-[#5c5f60] group-hover:px-4 md:group-hover:px-0 transition-all duration-300">Message Directly</p>
             </a>
           )}
 
@@ -91,7 +91,7 @@ export function ContactSection({
                 )}
               </svg>
             </div>
-            <p className="font-['Inter'] text-[14px] font-bold uppercase tracking-widest text-[#5c5f60] md:opacity-60 group-hover:px-4 md:group-hover:px-0 transition-all duration-300">
+            <p className="font-['Inter'] text-[14px] font-bold uppercase tracking-widest text-[#5c5f60] group-hover:px-4 md:group-hover:px-0 transition-all duration-300">
               {copied ? "COPIED TO CLIPBOARD" : "COPY ADDRESS · " + contactEmail}
             </p>
           </button>

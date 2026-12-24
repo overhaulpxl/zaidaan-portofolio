@@ -1,7 +1,7 @@
 "use client";
 
 import { editionYear } from "@/content/site";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import "./critical-readiness-loader.css";
 
 const FIRST_ADVANCE_MS = 360;
@@ -133,6 +133,8 @@ export function CriticalReadinessLoader() {
       data-intro-state={state}
       data-chapter={chapterNumber}
       data-readiness-loader
+      data-dark={chapterIndex >= CHAPTERS.length / 2 || undefined}
+      style={{ "--progress": progress } as CSSProperties}
       role="status"
       aria-label="Preparing portfolio index"
     >
@@ -146,9 +148,9 @@ export function CriticalReadinessLoader() {
         <div className="editorial-loader__rule" aria-hidden="true" />
         <div className="editorial-loader__index">
           <div className="editorial-loader__title-mask">
-            <h1>PORTFOLIO INDEX</h1>
+            <h1><span>PORTFOLIO</span> <span>INDEX</span></h1>
           </div>
-          <div className="editorial-loader__range" aria-hidden="true">00—08</div>
+          <div className="editorial-loader__range" aria-hidden="true">{chapterNumber}</div>
         </div>
         <div className="editorial-loader__chapter-window">
           <div key={chapterNumber} className="editorial-loader__chapter">

@@ -35,15 +35,13 @@ export function ChapterMotion() {
     const scenes = chapters.map(({ element }) => element);
     scenes.forEach((scene, index) => {
       scene.dataset.scene = index === 0 ? "entry" : scene === footer ? "footer" : scene.id;
-      scene.style.setProperty("--scene-progress", "0");
-      scene.style.setProperty("--scene-exit", "0");
     });
 
     roles("#about [class*='lg:flex'][class*='items-center'], #about > div > div:first-child", "identity-cue");
     roles("#about [class*='aspect-[3/4]']", "identity-portrait");
-    roles("#about h2 span", "identity-title");
-    roles("#about [class*='max-w-2xl'] p", "identity-copy");
-    roles("#about [class*='flex-wrap']", "identity-actions");
+    roles("#about h2 > span", "identity-title");
+    roles("#about [data-ink] p", "identity-copy");
+    roles("#about dl, #about [class*='flex-wrap']", "identity-actions");
 
     roles("#experience > div > div:first-child", "experience-header");
     roles("#experience article", "experience-record");
@@ -78,10 +76,10 @@ export function ChapterMotion() {
       const viewport = innerHeight;
       scenes.forEach((scene) => {
         const rect = scene.getBoundingClientRect();
-        const progress = Math.min(1, Math.max(0, (viewport * 0.88 - rect.top) / Math.max(rect.height + viewport * 0.28, 1)));
-        const exit = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height - viewport * 0.25, 1)));
-        scene.style.setProperty("--scene-progress", progress.toFixed(3));
-        scene.style.setProperty("--scene-exit", exit.toFixed(3));
+        if (scene.dataset.scene === "entry" && rect.bottom > 0) {
+          const exit = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height - viewport * 0.25, 1)));
+          scene.style.setProperty("--scene-exit", exit.toFixed(3));
+        }
         if (reduced || rect.top < viewport * 0.98) scene.classList.add("scene-approach");
         if (reduced || rect.top < viewport * 0.66) scene.classList.add("scene-established");
         if (reduced || rect.top < viewport * 0.43) scene.classList.add("scene-content");
@@ -89,9 +87,6 @@ export function ChapterMotion() {
 
       records.forEach((record) => {
         const rect = record.getBoundingClientRect();
-        const center = rect.top + rect.height / 2;
-        const distance = Math.min(1, Math.abs(center - viewport * 0.52) / (viewport * 0.68));
-        record.style.setProperty("--record-distance", distance.toFixed(3));
         if (reduced || rect.top < viewport * 0.78) record.classList.add("record-approach");
         if (reduced || rect.top < viewport * 0.58) record.classList.add("record-active");
       });

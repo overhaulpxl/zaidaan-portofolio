@@ -471,7 +471,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div className="proof-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
           {pagedItems.map((item, idx) => {
             const thumbUrl = resolveImageUrl(item.thumb);
             const dateDisplay = item.date || item.month || "ARCHIVE";

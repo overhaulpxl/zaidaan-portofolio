@@ -72,7 +72,7 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .view-rise { animation: view-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    @keyframes view-rise { from { opacity: .15; transform: translate3d(0, 2.5rem, 0); } to { opacity: 1; transform: none; } }
+    @keyframes view-rise { from { opacity: .15; transform: translate3d(0, var(--rise, 2.5rem), 0); } to { opacity: 1; transform: none; } }
   }
 }
 
@@ -81,3 +81,36 @@
 .wordmark .scroll-letters { display: flex; justify-content: space-between; }
 
 html:has(dialog[open]) { overflow: hidden; }
+
+/* 02: how far into the job the reader is */
+.scroll-scenes #experience article[data-reading]::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; transform: scaleX(var(--read, 0)); transform-origin: left; }
+
+/* 08: the closing chapter turns black and runs into the footer */
+#contact { transition: background-color .5s ease; }
+#contact :is(h2, h3, p, svg, a, button) { transition: color .5s ease, border-color .5s ease, opacity .5s ease, transform .55s var(--scene-ease); }
+.scroll-scenes #contact[data-zone="dark"] { background: #000; }
+.scroll-scenes #contact[data-zone="dark"] :is(h2, h3, svg) { color: #fff; }
+.scroll-scenes #contact[data-zone="dark"] p { color: #c9c9c9; }
+.scroll-scenes #contact[data-zone="dark"] :is(a, button) { border-color: #fff; background: transparent; }
+
+/* Reviews */
+.near-row { position: relative; border-bottom: 1px solid #c4c6c8; }
+.near-row::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: #000; transform: scaleX(var(--near, 0)); transform-origin: left; }
+.near-row > * { transform: translate3d(calc(var(--near, 0) * clamp(.5rem, 2vw, 2rem)), 0, 0); }
+
+/* Proofs rise column by column */
+@media (min-width: 1024px) {
+  .proof-grid > :nth-child(5n + 2) { --rise: 5rem; }
+  .proof-grid > :nth-child(5n + 3) { --rise: 7.5rem; }
+  .proof-grid > :nth-child(5n + 4) { --rise: 10rem; }
+  .proof-grid > :nth-child(5n) { --rise: 12.5rem; }
+}
+
+/* Menu */
+.site-menu a { display: flex; min-height: 2.75rem; align-items: center; font-family: var(--font-display); font-size: clamp(1.5rem, min(5.6svh, 8vw), 3.75rem); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; color: #fff; font-variation-settings: "wght" 700; transition: font-variation-settings .35s cubic-bezier(.16, 1, .3, 1), color .25s ease, transform .35s cubic-bezier(.16, 1, .3, 1); }
+.site-menu a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .site-menu a { font-variation-settings: "wght" 250; }
+  .site-menu:hover a { color: #9a9a9a; }
+  .site-menu a:is(:hover, :focus-visible) { color: #fff; font-variation-settings: "wght" 900; transform: translate3d(1rem, 0, 0); }
+}

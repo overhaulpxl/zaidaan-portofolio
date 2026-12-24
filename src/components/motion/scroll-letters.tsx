@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /** Letters whose weight follows the scroll (see scroll-scenes.tsx). Screen readers get the plain word. */
 export function ScrollLetters({ text }: { text: string }) {
   return (
@@ -12,4 +14,9 @@ export function ScrollLetters({ text }: { text: string }) {
       </span>
     </>
   );
+}
+
+/** A section title whose letters gain weight one after another as it scrolls in. Put it in a [data-scroll-heading]. */
+export function ScrollWords({ text }: { text: string }) {
+  return text.split(" ").map((word, index) => <Fragment key={index}>{index ? " " : null}<ScrollLetters text={word} /></Fragment>);
 }

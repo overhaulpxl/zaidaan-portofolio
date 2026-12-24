@@ -1,5 +1,6 @@
 import { fetchCertificates } from "@/lib/supabase/data";
 import { EducationTimeline } from "./education-timeline";
+import { ScrollWords } from "@/components/motion/scroll-letters";
 import { organizations } from "@/content/organizations";
 
 function ExternalArrow() {
@@ -22,7 +23,7 @@ export async function EducationSection() {
         <div className="px-[5vw]">
           <div className="mb-10">
             <span className="font-['Inter'] text-[12px] font-semibold uppercase text-[#5c5f60] tracking-widest block mb-4">CHAPTER 06 / EDUCATION</span>
-            <h2 className="font-['Montserrat'] text-[48px] md:text-[72px] font-black text-black uppercase leading-none tracking-[-0.02em]">Education</h2>
+            <h2 data-scroll-heading className="font-['Montserrat'] text-[48px] md:text-[72px] font-black text-black uppercase leading-none tracking-[-0.02em]"><ScrollWords text="EDUCATION" /></h2>
           </div>
         </div>
         <EducationTimeline />
@@ -32,7 +33,7 @@ export async function EducationSection() {
         <div className="mb-12 lg:mb-20 relative">
           <span id="certifications" className="absolute -top-28 pointer-events-none" aria-hidden="true" />
           <span className="font-['Inter'] text-[12px] font-semibold uppercase text-[#5c5f60] tracking-widest block mb-4">CHAPTER 07 / CREDENTIALS &amp; INVOLVEMENT</span>
-          <h2 className="max-w-full font-['Montserrat'] text-[36px] min-[360px]:text-[40px] md:text-[64px] font-black text-black uppercase leading-none tracking-[-0.02em] mb-8">Credentials &amp; Involvement</h2>
+          <h2 data-scroll-heading className="max-w-full font-['Montserrat'] text-[36px] min-[360px]:text-[40px] md:text-[64px] font-black text-black uppercase leading-none tracking-[-0.02em] mb-8"><ScrollWords text="CREDENTIALS & INVOLVEMENT" /></h2>
           <div className="w-full h-px bg-black" />
         </div>
 

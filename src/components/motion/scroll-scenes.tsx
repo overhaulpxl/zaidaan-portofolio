@@ -36,6 +36,8 @@ export function ScrollScenes() {
     const stage = document.querySelector<HTMLElement>("[data-skill-stage]");
     const slides = stage ? all(stage, "[data-skill-slide]") : [];
     const tabs = stage ? all(stage, "[data-skill-tab]") : [];
+    const headings = all(document, "[data-scroll-heading]").map((heading) => ({ heading, letters: all(heading, "[data-letter]") }));
+    const nearRows = document.getElementsByClassName("near-row") as HTMLCollectionOf<HTMLElement>;
     const focusTitles = all(document, "[data-focus-weight]");
     const edu = document.querySelector<HTMLElement>("[data-edu-stage]");
     const eduTrack = edu?.querySelector<HTMLElement>("[data-edu-track]");
@@ -46,6 +48,7 @@ export function ScrollScenes() {
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     records.forEach((record) => { record.dataset.zone = "light"; });
+    if (contact) contact.dataset.zone = "light";
     const zones = all(document, "[data-zone]");
     let raf = 0;
     let lastScroll = scrollY;
@@ -58,8 +61,9 @@ export function ScrollScenes() {
 
     // Weight changes would reflow the word, so every letter keeps the width of its heaviest form.
     const lockWidths = () => {
-      const letters = [...heroLetters.flat(), ...contactLetters];
+      const letters = [...heroLetters.flat(), ...contactLetters, ...headings.flatMap(({ letters: title }) => title)];
       letters.forEach((letter) => {
+        weights.delete(letter);
         letter.style.width = "";
         letter.style.fontVariationSettings = `"wght" ${HEAVY}`;
       });
@@ -67,15 +71,26 @@ export function ScrollScenes() {
       letters.forEach((letter, index) => { letter.style.width = `${widths[index]}px`; });
     };
 
+    const weights = new WeakMap<HTMLElement, number>();
     const setWeight = (letter: HTMLElement, amount: number) => {
-      letter.style.fontVariationSettings = `"wght" ${Math.round(LIGHT + (HEAVY - LIGHT) * clamp(amount))}`;
+      const weight = Math.round(LIGHT + (HEAVY - LIGHT) * clamp(amount));
+      if (weights.get(letter) === weight) return;
+      weights.set(letter, weight);
+      letter.style.fontVariationSettings = `"wght" ${weight}`;
     };
+
+    // Every box is measured once, before anything is written, so a frame costs one layout.
+    const watched = [...new Set([hero, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
+      .filter((element) => element !== null);
+    let boxes = new Map<Element, DOMRect>();
+    const readBoxes = () => { boxes = new Map([...watched, ...nearRows].map((element) => [element, element.getBoundingClientRect()])); };
+    const boxOf = (element: Element) => boxes.get(element) ?? element.getBoundingClientRect();
 
     const renderChrome = () => {
       // The fixed header and chapter marker sit on whatever is behind them.
       // Later zones cover earlier ones.
       const isDark = (y: number) => zones.findLast((zone) => {
-        const rect = zone.getBoundingClientRect();
+        const rect = boxOf(zone);
         return rect.top <= y && rect.bottom > y;
       })?.dataset.zone === "dark";
       root.toggleAttribute("data-header-dark", isDark(40));
@@ -84,13 +99,17 @@ export function ScrollScenes() {
 
     const render = () => {
       raf = 0;
+      readBoxes();
       if (reduced) return renderChrome();
       const viewport = innerHeight;
+      const left = root.scrollHeight - viewport - scrollY;
+      const wordmarkHeight = wordmark?.offsetHeight ?? 0;
+      const trackOverflow = eduTrack ? Math.max(0, eduTrack.scrollWidth - root.clientWidth) : 0;
       const delta = scrollY - lastScroll;
       lastScroll = scrollY;
 
       // 00: the name thins letter by letter and its lines part; the pointer thins letters it passes.
-      const heroRect = hero?.getBoundingClientRect();
+      const heroRect = hero ? boxOf(hero) : undefined;
       if (heroRect && heroRect.bottom > 0 && heroLines.length) {
         // Done by the time the name reaches the header.
         const nameTop = heroLines[0].parentElement!.getBoundingClientRect().top - heroRect.top;
@@ -98,9 +117,9 @@ export function ScrollScenes() {
         heroLines.forEach((line, lineIndex) => {
           line.style.transform = `translate3d(${(progress * (lineIndex ? 14 : -5)).toFixed(2)}vw,0,0)`;
           const letters = heroLetters[lineIndex];
-          const boxes = letters.map((letter) => letter.getBoundingClientRect());
+          const letterBoxes = letters.map((letter) => letter.getBoundingClientRect());
           letters.forEach((letter, index) => {
-            const box = boxes[index];
+            const box = letterBoxes[index];
             const distance = Math.hypot(pointerX - box.left - box.width / 2, pointerY - box.top - box.height / 2);
             const near = clamp(1 - distance / 240);
             const byScroll = clamp(progress * 2 - (index / letters.length) * 0.8);
@@ -111,14 +130,14 @@ export function ScrollScenes() {
 
       // 01: the portrait opens and the text fills with ink.
       if (portrait) {
-        const rect = portrait.getBoundingClientRect();
+        const rect = boxOf(portrait);
         const open = clamp((viewport - rect.top) / (viewport * 0.7));
         const drift = (rect.top + rect.height / 2 - viewport / 2) / viewport;
         portrait.style.setProperty("--open", open.toFixed(3));
         portrait.style.setProperty("--drift", Math.max(-1, Math.min(1, drift)).toFixed(3));
       }
       if (ink) {
-        const rect = ink.getBoundingClientRect();
+        const rect = boxOf(ink);
         const progress = clamp((viewport * 0.85 - rect.top) / (rect.height + viewport * 0.25));
         words.forEach((word, index) => {
           word.style.opacity = (0.45 + 0.55 * clamp(progress * (words.length + 12) - index)).toFixed(2);
@@ -128,25 +147,26 @@ export function ScrollScenes() {
       // 02: the job at reading height turns black.
       const focal = viewport * 0.5;
       records.forEach((record) => {
-        const rect = record.getBoundingClientRect();
+        const rect = boxOf(record);
         const reading = rect.top <= focal && rect.bottom > focal;
         record.toggleAttribute("data-reading", reading);
         record.dataset.zone = reading ? "dark" : "light";
+        if (reading) record.style.setProperty("--read", ((focal - rect.top) / rect.height).toFixed(3));
       });
 
       // 03: each project slides over the previous one, which sinks back.
       panels.forEach((panel, index) => {
         const next = panels[index + 1];
-        const covered = next ? clamp(1 - next.getBoundingClientRect().top / viewport) : 0;
-        const arrive = clamp(1 - panel.getBoundingClientRect().top / viewport);
+        const covered = next ? clamp(1 - boxOf(next).top / viewport) : 0;
+        const arrive = clamp(1 - boxOf(panel).top / viewport);
         panel.style.setProperty("--covered", covered.toFixed(3));
         panel.style.setProperty("--arrive", arrive.toFixed(3));
       });
 
       // 04: the stage holds still while the scroll turns through the skill groups.
       if (stage) {
-        const travel = Math.max(1, stage.offsetHeight - viewport);
-        const total = clamp(-stage.getBoundingClientRect().top / travel);
+        const travel = Math.max(1, boxOf(stage).height - viewport);
+        const total = clamp(-boxOf(stage).top / travel);
         const beat = Math.min(slides.length - 1, Math.floor(total * slides.length));
         stage.style.setProperty("--total", total.toFixed(4));
         stage.style.setProperty("--beat", String(beat));
@@ -162,7 +182,7 @@ export function ScrollScenes() {
       // The band runs with the scroll and leans with its speed.
       let settling = false;
       if (band) {
-        const rect = band.getBoundingClientRect();
+        const rect = boxOf(band);
         if (rect.top < viewport && rect.bottom > 0) {
           bandOffset += delta;
           const targetSkew = Math.max(-12, Math.min(12, delta * 0.12));
@@ -178,26 +198,40 @@ export function ScrollScenes() {
         }
       }
 
-      // 05, 07: a title gains weight as it reaches the middle of the screen.
+      // Section titles gain weight letter by letter on their way in.
+      headings.forEach(({ heading, letters }) => {
+        const rect = boxOf(heading);
+        if (rect.top > viewport * 1.2 || rect.bottom < -viewport) return;
+        const progress = clamp((viewport - rect.top) / (viewport * 0.55));
+        letters.forEach((letter, index) => setWeight(letter, progress * 2 - index / letters.length));
+      });
+
+      // Reviews: the one at reading height steps forward.
+      for (const row of nearRows) {
+        const rect = boxOf(row);
+        const distance = Math.abs(rect.top + rect.height / 2 - viewport / 2) / (viewport * 0.3);
+        row.style.setProperty("--near", clamp(1 - distance).toFixed(3));
+      }
+
+      // 01, 02, 05, 07: a title gains weight as it reaches the middle of the screen.
       focusTitles.forEach((title) => {
-        const rect = title.getBoundingClientRect();
+        const rect = boxOf(title);
         const distance = Math.abs(rect.top + rect.height / 2 - viewport / 2) / (viewport * 0.42);
-        title.style.fontVariationSettings = `"wght" ${Math.round(900 - 600 * clamp(distance))}`;
+        // From 900 down to 300.
+        setWeight(title, 1 - 0.75 * clamp(distance));
       });
 
       // 06: the scroll moves the years sideways.
       if (edu && eduTrack) {
-        const total = clamp(-edu.getBoundingClientRect().top / Math.max(1, edu.offsetHeight - viewport));
-        const width = document.documentElement.clientWidth;
-        eduTrack.style.transform = `translate3d(${(-total * Math.max(0, eduTrack.scrollWidth - width)).toFixed(1)}px,0,0)`;
+        const total = clamp(-boxOf(edu).top / Math.max(1, boxOf(edu).height - viewport));
+        eduTrack.style.transform = `translate3d(${(-total * trackOverflow).toFixed(1)}px,0,0)`;
         const current = total * (eduItems.length - 1);
         eduYears.forEach((year, index) => setWeight(year, 1 - Math.abs(current - index)));
       }
 
       // Footer: the name rises out of the edge of the page.
       if (wordmark) {
-        const left = root.scrollHeight - viewport - scrollY;
-        const progress = clamp(1 - left / Math.max(1, wordmark.offsetHeight * 1.4));
+        const progress = clamp(1 - left / Math.max(1, wordmarkHeight * 1.4));
         wordmarkLetters.forEach((letter, index) => {
           const rise = clamp(progress * 1.8 - (index / wordmarkLetters.length) * 0.8);
           letter.style.transform = `translate3d(0,${((1 - rise) * 100).toFixed(1)}%,0)`;
@@ -206,9 +240,9 @@ export function ScrollScenes() {
 
       // 08: the closing line gains the weight the opening lost.
       if (contact) {
-        const rect = contact.getBoundingClientRect();
+        const rect = boxOf(contact);
+        contact.dataset.zone = rect.top <= viewport * 0.4 ? "dark" : "light";
         // The page may run out of scroll before the section reaches the top.
-        const left = root.scrollHeight - viewport - scrollY;
         const travelled = viewport - rect.top;
         const progress = clamp(travelled / Math.min(viewport * 0.9, travelled + left));
         contactLetters.forEach((letter, index) => {
@@ -226,6 +260,7 @@ export function ScrollScenes() {
       lockWidths();
       // A lighter title can wrap onto fewer lines; keep the height of the heaviest form.
       focusTitles.forEach((title) => {
+        weights.delete(title);
         title.style.minHeight = "";
         title.style.fontVariationSettings = `"wght" ${HEAVY}`;
       });

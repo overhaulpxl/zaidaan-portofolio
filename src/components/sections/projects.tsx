@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ScrollWords } from "@/components/motion/scroll-letters";
 import { projectMedia } from "@/content/project-media";
 import { fetchProjects } from "@/lib/supabase/data";
 import { ProjectLinks } from "@/components/projects/project-links";
@@ -17,7 +18,7 @@ export async function ProjectsSection() {
         <div className="grid grid-cols-12 gap-6 md:gap-[2rem] items-end">
           <div className="col-span-12 md:col-span-9">
             <p data-scene-role="work-cue" className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase mb-4 tracking-widest">CHAPTER 03 / SELECTED WORK</p>
-            <h2 data-scene-role="work-title" className="font-['Montserrat'] text-[48px] md:text-[80px] font-black text-black uppercase leading-[1] tracking-[-0.02em]">SELECTED WORK</h2>
+            <h2 data-scroll-heading data-scene-role="work-title" className="font-['Montserrat'] text-[48px] md:text-[80px] font-black text-black uppercase leading-[1] tracking-[-0.02em]"><ScrollWords text="SELECTED WORK" /></h2>
           </div>
           <div className="col-span-12 md:col-span-3 flex md:justify-end mt-8 md:mt-0">
             <TransitionLink data-scene-role="work-link" href="/work" className="group inline-flex min-h-11 items-center gap-2 py-2 font-['Inter'] text-[12px] font-bold text-black uppercase tracking-widest hover:opacity-70 transition-opacity">

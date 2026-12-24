@@ -75,29 +75,29 @@ export function Header() {
   };
 
   const menu = (
-    <motion.div className="fixed inset-0 z-[60] bg-[#f8f9fa] flex flex-col items-start justify-center px-[5vw]" role="dialog" aria-modal="true" aria-label="Menu"
+    <motion.div className="fixed inset-0 z-[60] bg-black text-white flex flex-col items-start overflow-y-auto px-[5vw] py-8" role="dialog" aria-modal="true" aria-label="Menu"
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: reduceMotion ? 0.01 : 0.28, ease: [0.22, 0.61, 0.36, 1] }}>
-      <div className="absolute top-8 right-[5vw]"><button data-menu-close onClick={closeMenu} className="text-[#1b1b1b] hover:opacity-70 transition-opacity p-2" aria-label="Close menu"><X size={24} /></button></div>
-      <motion.div className="mb-12" initial={{ opacity: 0, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.08, duration: 0.5 }}>
+      <div className="absolute top-8 right-[5vw]"><button data-menu-close onClick={closeMenu} className="text-white hover:opacity-70 transition-opacity p-2.5" aria-label="Close menu"><X size={24} /></button></div>
+      <motion.div className="mt-auto mb-8" initial={{ opacity: 0, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.08, duration: 0.5 }}>
         <button
           type="button"
           onClick={() => {
             closeMenu();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="text-[24px] font-bold text-[#1b1b1b] uppercase font-['Montserrat'] tracking-widest flex items-center gap-3 text-left hover:opacity-70 transition-opacity active:scale-95"
+          className="text-[24px] font-bold text-white uppercase font-['Montserrat'] tracking-widest flex items-center gap-3 text-left hover:opacity-70 transition-opacity active:scale-95"
           aria-label="Back to top"
         >
           <LogoMark className="size-6 shrink-0" />
           <span>ZAIDAAN</span>
         </button>
-        <p className="text-[12px] font-semibold text-[#5c5f60] mt-2 font-['Inter'] tracking-[0.05em] uppercase">Editorial Portfolio</p>
+        <p className="text-[12px] font-semibold text-[#b8b8b8] mt-2 font-['Inter'] tracking-[0.05em] uppercase">Editorial Portfolio</p>
       </motion.div>
-      <nav className="flex flex-col gap-6">
+      <nav aria-label="Main" className="site-menu mb-auto flex flex-col">
         {navLinks.map((link, index) => (
           <motion.div key={link.href} initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.12 + index * 0.045, duration: 0.4 }}>
-            <TransitionLink href={link.href} onClick={closeMenu} className="text-[14px] font-semibold text-[#5c5f60] hover:text-[#1b1b1b] transition-colors uppercase font-['Inter'] tracking-[0.1em]">{link.label}</TransitionLink>
+            <TransitionLink href={link.href} onClick={closeMenu}>{link.label}</TransitionLink>
           </motion.div>
         ))}
       </nav>

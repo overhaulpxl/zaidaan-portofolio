@@ -16,7 +16,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [rating, setRating] = useState(5);
   const [showAll, setShowAll] = useState(false);
-  const firstNewRef = useRef<HTMLDivElement>(null);
+  const firstNewRef = useRef<HTMLLIElement>(null);
   const vouches = showAll ? initialVouches : initialVouches.slice(0, FIRST_PAGE);
 
   useEffect(() => {
@@ -58,17 +58,17 @@ export function MiddlemanVouches({ initialVouches }: Props) {
   }
 
   return (
-    <div className="mb-20">
+    <div className="mb-20 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-[5vw]">
       {/* Header Rail */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-black pb-8 gap-6">
+      <div className="flex flex-col gap-8 lg:sticky lg:top-32 lg:self-start">
         <div>
           <span className="font-['Inter'] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c5f60] block mb-2">
             COMMUNITY REPUTATION · CLIENT FEEDBACK
           </span>
-          <h2 className="font-['Montserrat'] text-[32px] md:text-[44px] font-black uppercase tracking-tight">
+          <h2 className="font-['Montserrat'] text-[32px] md:text-[clamp(40px,4.2vw,64px)] font-black uppercase leading-[1] tracking-tight">
             VOUCHES & REVIEWS
           </h2>
-          <p className="font-['Inter'] text-[14px] text-[#5c5f60] mt-1 max-w-xl leading-relaxed">
+          <p className="font-['Inter'] text-[16px] text-[#4c4546] mt-4 max-w-md leading-relaxed">
             Direct feedback from buyers, sellers, and traders who utilized Zaidaan&apos;s middleman escrow service.
           </p>
         </div>
@@ -98,7 +98,8 @@ export function MiddlemanVouches({ initialVouches }: Props) {
         </div>
       </div>
 
-      {/* Grid of Approved Vouches */}
+      <div className="min-w-0 border-t border-black">
+      {/* Approved vouches */}
       {initialVouches.length === 0 ? (
         <div className="py-16 text-center">
           <FaUserCheck className="size-10 mx-auto text-[#8c8c8c] mb-3" />
@@ -115,65 +116,30 @@ export function MiddlemanVouches({ initialVouches }: Props) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
+        <ul>
           {vouches.map((vouch, index) => (
-            <div
+            <li
               key={vouch.id}
               ref={index === FIRST_PAGE ? firstNewRef : undefined}
               tabIndex={index === FIRST_PAGE ? -1 : undefined}
-              className="view-rise border border-black p-6 bg-[#fcfcfd] flex flex-col justify-between hover:border-black/70 transition-colors"
+              className="near-row py-8 lg:py-10 focus:outline-none"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center text-black">
-                    {[...Array(5)].map((_, i) =>
-                      i < vouch.rating ? (
-                        <FaStar key={i} className="size-3.5 fill-black" />
-                      ) : (
-                        <FaRegStar key={i} className="size-3.5 text-neutral-300" />
-                      )
-                    )}
-                  </div>
-                  <span className="border border-black bg-black text-white px-2 py-0.5 font-['Inter'] text-[11px] font-bold uppercase tracking-wider">
-                    {vouch.role || "CLIENT"}
-                  </span>
-                </div>
-
-                <p className="font-['Inter'] text-[14px] text-[#2c2c2c] leading-relaxed mb-6 italic">
-                  &ldquo;{vouch.comment}&rdquo;
-                </p>
+              <blockquote className={`font-['Montserrat'] font-bold leading-[1.25] tracking-[-0.015em] text-black [overflow-wrap:anywhere] ${vouch.comment.length > 90 ? "text-[20px] lg:text-[24px]" : "text-[24px] lg:text-[clamp(28px,2.9vw,44px)]"}`}>
+                &ldquo;{vouch.comment}&rdquo;
+              </blockquote>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 font-['Inter'] text-[14px] text-[#5c5f60]">
+                <span className="font-semibold text-black">{vouch.name}</span>
+                {vouch.handle ? <span>{vouch.handle}</span> : null}
+                <span>{vouch.role || "Client"}</span>
+                {vouch.transactionNominal ? <span className="text-black">{vouch.transactionNominal}</span> : null}
+                <span>{new Date(vouch.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                <span role="img" aria-label={`${vouch.rating} out of 5 stars`} className="flex text-black">
+                  {[1, 2, 3, 4, 5].map((star) => star <= vouch.rating ? <FaStar key={star} className="size-3.5" /> : <FaRegStar key={star} className="size-3.5" />)}
+                </span>
               </div>
-
-              <div className="border-t border-black/20 pt-4 flex items-center justify-between gap-2">
-                <div>
-                  <span className="font-['Montserrat'] text-[14px] font-bold text-black block truncate">
-                    {vouch.name}
-                  </span>
-                  {vouch.handle && (
-                    <span className="font-mono text-[11px] text-[#5c5f60] block truncate">
-                      {vouch.handle}
-                    </span>
-                  )}
-                </div>
-
-                <div className="text-right shrink-0">
-                  {vouch.transactionNominal && (
-                    <span className="font-mono text-[11px] font-bold text-black block">
-                      {vouch.transactionNominal}
-                    </span>
-                  )}
-                  <span className="font-['Inter'] text-[12px] text-[#5c5f60] uppercase tracking-wider block">
-                    {new Date(vouch.createdAt).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
-              </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
       {!showAll && initialVouches.length > FIRST_PAGE ? (
         <div className="pt-10 text-center">
@@ -186,6 +152,8 @@ export function MiddlemanVouches({ initialVouches }: Props) {
           </button>
         </div>
       ) : null}
+
+      </div>
 
       {/* Submission Modal */}
       {isOpen && (
