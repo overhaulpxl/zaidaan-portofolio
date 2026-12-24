@@ -243,7 +243,6 @@ export async function saveSiteSettingsAction(formData: FormData) {
   const admin = getAdminSupabase();
 
   const availability = (formData.get("availability") as string)?.trim() || "Available for Select Opportunities";
-  const totalProofs = parseInt(formData.get("total_proofs") as string, 10) || 2451;
   const whatsappVisible = formData.get("show_whatsapp") === "on";
   const contactEmailRaw = ((formData.get("contact_email") as string) || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmailRaw)) {
@@ -260,7 +259,6 @@ export async function saveSiteSettingsAction(formData: FormData) {
   const mergedValue = {
     ...(prev?.value && typeof prev.value === "object" ? prev.value : {}),
     availability,
-    totalProofs,
     whatsappVisible,
     contactEmail: contactEmailRaw,
   };

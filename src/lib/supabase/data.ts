@@ -74,7 +74,6 @@ export async function fetchCertificates(): Promise<Certification[]> {
 
 export type SiteSettings = {
   availability: string;
-  totalProofs: number;
   whatsappVisible: boolean;
   contactEmail: string;
 };
@@ -82,7 +81,6 @@ export type SiteSettings = {
 export async function fetchSiteSettings(): Promise<SiteSettings> {
   const defaultSettings: SiteSettings = {
     availability: "Available for Select Opportunities",
-    totalProofs: 2451,
     // Without the database, never show a number the owner may have hidden.
     whatsappVisible: false,
     contactEmail: "me@zaidaan.my.id",
@@ -102,7 +100,6 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
 
     return {
       availability: data.value.availability || defaultSettings.availability,
-      totalProofs: Number(data.value.totalProofs) || defaultSettings.totalProofs,
       whatsappVisible: data.value.whatsappVisible !== false,
       contactEmail:
         typeof data.value.contactEmail === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.value.contactEmail)

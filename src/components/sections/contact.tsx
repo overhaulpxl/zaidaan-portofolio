@@ -21,9 +21,11 @@ function LocalTime() {
 export function ContactSection({
   whatsappVisible = true,
   contactEmail = siteConfig.contact.email,
+  availability,
 }: {
   whatsappVisible?: boolean;
   contactEmail?: string;
+  availability: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -48,7 +50,7 @@ export function ContactSection({
               <span><ScrollLetters text="TOGETHER" /></span>
             </h2>
             <div className="contact-facts">
-              <p>{profile.opportunityNote}</p>
+              <p><strong>{availability}</strong><br />{profile.opportunityNote}</p>
               <LocalTime />
             </div>
           </div>

@@ -41,7 +41,7 @@ export default async function Home() {
           <ScrollBand />
           <ToolsSection />
           <EducationSection />
-          <ContactSection whatsappVisible={whatsappVisible} contactEmail={contactEmail} />
+          <ContactSection whatsappVisible={whatsappVisible} contactEmail={contactEmail} availability={settings.availability} />
         </main>
         <Footer />
       </div>

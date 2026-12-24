@@ -54,7 +54,6 @@ export type CertificateRow = {
 
 export type SettingsRow = {
   availability: string;
-  totalProofs: number;
   whatsappVisible?: boolean;
   contactEmail?: string;
 };
@@ -609,9 +608,8 @@ export function ConsoleManager({
           <>
             <Title text="Settings">Values used across the whole site.</Title>
             <form onSubmit={handleSettingsSubmit} className="console-form">
-              <Field label="Availability" name="availability" defaultValue={initialSettings.availability} hint="Shown in the header and on the first screen." />
+              <Field label="Availability" name="availability" defaultValue={initialSettings.availability} hint="Shown in the contact chapter." />
               <Field label="Contact email" name="contact_email" type="email" required defaultValue={initialSettings.contactEmail || "me@zaidaan.my.id"} hint="Shown in the contact chapter and in the data search engines read." />
-              <Field label="Number of proofs" name="total_proofs" type="number" defaultValue={initialSettings.totalProofs} />
               <label className="check">
                 <input type="checkbox" name="show_whatsapp" defaultChecked={initialSettings.whatsappVisible !== false} />
                 <span>

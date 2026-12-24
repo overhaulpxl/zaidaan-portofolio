@@ -3,7 +3,7 @@ import { siteConfig } from "@/content/site";
 export const profile = {
   name: siteConfig.name,
   headline: "Building web apps, Discord bots, automation and 3D video.",
-  opportunityNote: "Open to on-site, remote, and project-based opportunities.",
+  opportunityNote: "On-site, remote and project-based.",
   location: siteConfig.location.label,
   about: [
     "I’m a developer from Cianjur, West Java, and the founder of NOIRÉL, an independent technology and creative collective. I trained in Computer and Network Engineering at SMKN 1 Pacet (GPA 3.80/4.00) and now study Information Systems at Universitas Terbuka.",
