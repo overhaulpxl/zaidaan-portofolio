@@ -6,6 +6,7 @@ import "./chapter-indicator.css";
 
 export type ChapterDetail = {
   index: number;
+  id: string;
   number: string;
   name: string;
   progress: number;
@@ -14,6 +15,7 @@ export type ChapterDetail = {
 
 const INITIAL: ChapterDetail = {
   index: 0,
+  id: "home",
   number: "00",
   name: "ENTRY",
   progress: 0,

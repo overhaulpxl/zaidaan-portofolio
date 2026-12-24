@@ -99,6 +99,7 @@ export function ChapterMotion() {
       const hidden = Boolean(footerRect && footerRect.top <= viewport * 0.82);
       dispatchEvent(new CustomEvent("chapterchange", { detail: {
         index: current.index,
+        id: current.chapter.id,
         number: current.chapter.number,
         name: current.chapter.name,
         progress: hidden && current.chapter.number === "08" ? 1 : chapterProgress,

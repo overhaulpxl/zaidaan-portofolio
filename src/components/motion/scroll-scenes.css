@@ -62,9 +62,6 @@
 .scroll-band__track:nth-child(2) { font-weight: 100; }
 
 /* Fixed chrome over dark scenes */
-.site-header, .site-header :is(a, button) { transition: background-color .3s ease, color .3s ease, border-color .3s ease, opacity .15s ease; }
-[data-header-dark] .site-header { background: #000; border-color: #333; }
-[data-header-dark] .site-header :is(a, button) { color: #fff; }
 [data-marker-dark] .chapter-indicator__label { color: #c9c9c9; }
 [data-marker-dark] .chapter-indicator__label strong { color: #fff; }
 [data-marker-dark] .chapter-indicator__rule { background: #444; }
@@ -108,15 +105,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .proof-grid > :nth-child(5n) { --rise: 12.5rem; }
 }
 
-/* Menu */
-.site-menu a { display: flex; min-height: 2.75rem; align-items: center; font-family: var(--font-display); font-size: clamp(1.5rem, min(5.6svh, 8vw), 3.75rem); line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; color: #fff; font-variation-settings: "wght" 700; transition: font-variation-settings .35s cubic-bezier(.16, 1, .3, 1), color .25s ease, transform .35s cubic-bezier(.16, 1, .3, 1); }
-.site-menu a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) {
-  .site-menu a { font-variation-settings: "wght" 250; }
-  .site-menu:hover a { color: #9a9a9a; }
-  .site-menu a:is(:hover, :focus-visible) { color: #fff; font-variation-settings: "wght" 900; transform: translate3d(1rem, 0, 0); }
-}
-
 /* Everything that is only read in passing keeps drifting while it crosses the screen.
    Uses `translate`, so it adds to the transforms of the entrances. */
 @supports (animation-timeline: view()) {
@@ -144,4 +132,3 @@ html:has(dialog[open]) { overflow: hidden; }
   }
 }
 
-@media (max-height: 480px) { .site-header { padding-block: .5rem; } }
