@@ -171,7 +171,7 @@ export const projects: Project[] = [
     title: "Way 2 Eternal Bot",
     category: "Discord Bot",
     filters: ["Bots", "Automation", "Community Systems"],
-    status: "Active Development",
+    status: "Archived",
     description:
       "A Discord community bot combining AI-powered interactions, RPG and economy systems, community utilities, and structured transaction workflows.",
     role: "Bot Development & System Maintenance",
