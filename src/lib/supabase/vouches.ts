@@ -128,20 +128,15 @@ export async function fetchApprovedVouches(): Promise<VouchItem[]> {
   const db = readClient();
   if (!db) return [];
 
-  try {
-    const { data, error } = await db
-      .from("vouches")
-      .select("*")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false });
-    if (!error) return ((data || []) as VouchRow[]).map(rowToVouch);
-    if (!isMissingTableError(error)) return [];
-  } catch {
-    // fall through to JSONB fallback
-  }
-
-  const all = await readJsonbVouches(db);
-  return all.filter((v) => v.status === "approved").sort(byNewest);
+  const { data, error } = await db
+    .from("vouches")
+    .select("*")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+  // Fail the build instead of publishing a page without reviews (e.g. paused database).
+  // The previous deployment then stays live.
+  if (error) throw new Error(`Could not read vouches: ${error.message}`);
+  return ((data || []) as VouchRow[]).map(rowToVouch);
 }
 
 export async function fetchAllVouches(): Promise<VouchItem[]> {
