@@ -264,25 +264,6 @@
   transform: translateY(0);
 }
 
-#tools [data-scene-role="tool-group"] {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.55s var(--scene-ease);
-}
-#tools.scene-content [data-scene-role="tool-group"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-#tools [data-scene-role="tool-group"]:nth-child(1) { transition-delay: 50ms; }
-#tools [data-scene-role="tool-group"]:nth-child(2) { transition-delay: 110ms; }
-#tools [data-scene-role="tool-group"]:nth-child(3) { transition-delay: 170ms; }
-#tools [data-scene-role="tool-group"]:nth-child(4) { transition-delay: 230ms; }
-#tools [data-scene-role="tool-group"]:nth-child(5) { transition-delay: 290ms; }
-
-#tools [data-scene-role="tool-item"] {
-  transition: transform 0.2s ease;
-}
-
 /* 06 — Chapter 06: Education */
 #education [data-scene-role="education-header"] {
   opacity: 0;
@@ -294,26 +275,6 @@
   transform: translateY(0);
 }
 
-#education [data-scene-role="education-record"] {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.5s ease, transform 0.6s var(--scene-ease);
-}
-#education.scene-content [data-scene-role="education-record"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-#education [data-scene-role="education-record"]:nth-child(2) { transition-delay: 90ms; }
-#education [data-scene-role="education-record"]:nth-child(3) { transition-delay: 180ms; }
-
-#education [data-scene-role="education-date"] {
-  opacity: 0;
-  transition: opacity 0.45s ease 0.15s;
-}
-#education.scene-content [data-scene-role="education-date"] {
-  opacity: 1;
-}
-
 /* 07 — Chapter 07: Credentials & Involvement */
 #credentials [data-scene-role="credentials-header"] {
   opacity: 0;
@@ -323,25 +284,6 @@
 #credentials.scene-established [data-scene-role="credentials-header"] {
   opacity: 1;
   transform: translateY(0);
-}
-
-#credentials [data-scene-role="credentials-split"] {
-  position: relative;
-}
-#credentials [data-scene-role="credentials-split"]:after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(66.666% + 0.5rem);
-  width: 1px;
-  background: #d5d5d5;
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.65s var(--scene-ease);
-}
-#credentials.scene-established [data-scene-role="credentials-split"]:after {
-  transform: scaleY(1);
 }
 
 #credentials [data-scene-role="certifications-column"],
@@ -416,19 +358,6 @@
 }
 #contact [data-scene-role="contact-action"]:nth-child(2) { transition-delay: 100ms; }
 
-/* Micro-interactions: Crisp, Solid, No Jitter */
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  #tools li:hover {
-    transform: translateY(-2px);
-  }
-}
-
-@media (max-width: 767px) {
-  #credentials [data-scene-role="credentials-split"]:after {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after {
     animation-duration: 0.01ms !important;
@@ -442,9 +371,6 @@
   [data-hero-context] > div > div,
   [data-scroll-cue] {
     opacity: 1 !important;
-    transform: none !important;
-  }
-  #credentials [data-scene-role="credentials-split"]:after {
     transform: none !important;
   }
 }

@@ -128,43 +128,34 @@ export function ToolsSection() {
   const orderedGroups = [...toolGroups].sort((a, b) => a.sortOrder - b.sortOrder);
 
   return (
-    <section id="tools" className="w-full px-[5vw] py-14 lg:py-20 relative grid grid-cols-12 gap-6 md:gap-[2rem]">
-      {/* Content Area */}
-      <div className="col-span-12 lg:col-span-10 lg:col-start-2 flex flex-col">
-        <div className="mb-16 lg:mb-20">
-          <p className="lg:hidden font-['Inter'] text-[12px] font-semibold text-[#5c5f60] mb-4 uppercase tracking-widest">
-            CHAPTER 05
-          </p>
-          <h2 className="font-['Montserrat'] text-[48px] lg:text-[80px] font-black text-[#000000] tracking-[-0.02em] mb-8 uppercase leading-[1] break-words">
-            TOOLS &<br className="hidden lg:block" /> PROGRAMS
+    <section id="tools" className="w-full px-[5vw] py-14 lg:py-24 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-[5vw]">
+      <div>
+        <div className="lg:sticky lg:top-[34svh]">
+          <p className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] mb-4 uppercase tracking-widest">CHAPTER 05 / TOOLS</p>
+          <h2 className="font-['Montserrat'] text-[clamp(44px,5.4vw,80px)] font-black text-black tracking-[-0.03em] uppercase leading-[1]">
+            TOOLS &amp;<br /> PROGRAMS
           </h2>
-
-        </div>
-
-        {/* Typographic Matrix */}
-        <div className="w-full border-t border-[#000000]">
-          {orderedGroups.map((group) => (
-            <div key={group.title} className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-              <div className="md:col-span-4 lg:col-span-3">
-                <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">{group.title}</h3>
-              </div>
-              <ul className="md:col-span-8 lg:col-span-9 grid content-start grid-cols-2 lg:grid-cols-3 gap-x-2 min-[360px]:gap-x-8 gap-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                {[...group.tools].sort((a, b) => a.sortOrder - b.sortOrder).map((tool) => {
-                  const Icon = toolIcons[tool.iconKey];
-                  return (
-                    <li key={tool.name} className="flex min-w-0 items-center gap-1 min-[360px]:gap-3">
-                      <Icon className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden />
-                      <span className="min-w-0 leading-tight">{tool.name}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
         </div>
       </div>
-      
-      <div className="hidden lg:block col-span-1"></div>
+
+      <div className="border-t border-black lg:mr-[3vw]">
+        {orderedGroups.map((group) => (
+          <div key={group.title} className="border-b border-black py-10 lg:py-14">
+            <h3 data-focus-weight className="font-['Montserrat'] text-[clamp(26px,3vw,44px)] font-black text-black uppercase leading-[1.05] tracking-[-0.02em] mb-7">{group.title}</h3>
+            <ul className="grid grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-5 font-['Inter'] text-[15px] md:text-[17px] text-[#1a1c1c]">
+              {[...group.tools].sort((a, b) => a.sortOrder - b.sortOrder).map((tool) => {
+                const Icon = toolIcons[tool.iconKey];
+                return (
+                  <li key={tool.name} className="view-rise flex min-w-0 items-center gap-3">
+                    <Icon className="size-6 md:size-7 shrink-0" aria-hidden />
+                    <span className="min-w-0 leading-tight">{tool.name}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

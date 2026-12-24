@@ -120,7 +120,7 @@
   }
   to {
     opacity: 1;
-    clip-path: inset(0);
+    clip-path: inset(0 -100vw);
     transform: none;
   }
 }

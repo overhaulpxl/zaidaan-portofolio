@@ -56,19 +56,13 @@ export function ChapterMotion() {
     roles("#selected-work h2", "work-title");
     roles("#selected-work a[href='/work']", "work-link");
 
-    roles("#skills > div > div:first-child", "skills-header");
+    roles("#skills > div:first-child > div:first-child", "skills-header");
 
-    roles("#tools > div > div:first-child", "tools-header");
-    roles("#tools [class*='border-b'][class*='grid']", "tool-group");
-    roles("#tools li", "tool-item");
+    roles("#tools > div:first-child > div:first-child", "tools-header");
 
-    roles("#education > div > div:first-child", "education-header");
-    roles("#education article", "education-record");
-    roles("#education article h3", "education-institution");
-    roles("#education article > div:last-child", "education-date");
+    roles("#education > div:first-child > div:first-child", "education-header");
 
     roles("#credentials > div:first-child", "credentials-header");
-    roles("#credentials > div:last-child", "credentials-split");
     roles("#credentials > div:last-child > div", "certifications-column");
     roles("#credentials > div:last-child > aside", "organizations-column");
     roles("#credentials ol:first-of-type > li", "certificate-record");

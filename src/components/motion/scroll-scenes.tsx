@@ -10,7 +10,7 @@ const HEAVY = 900;
 const LIGHT = 100;
 
 /**
- * Scroll-driven scenes for the home page. Everything is derived from the scroll position,
+ * Scroll-driven scenes, mounted once per page; each scene runs only where its elements exist. Everything is derived from the scroll position,
  * so it runs backwards when scrolling up and stops when the page stops.
  * Without JavaScript or with reduced motion the page stays in its finished state;
  * reduced motion still gets the header and marker colours.
@@ -20,7 +20,7 @@ export function ScrollScenes() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const root = document.documentElement;
-    const hero = document.getElementById("home");
+    const hero = document.querySelector<HTMLElement>("[data-weight-scene]");
     const contact = document.getElementById("contact");
     const portrait = document.querySelector<HTMLElement>("[data-portrait]");
     const ink = document.querySelector<HTMLElement>("[data-ink]");
@@ -36,6 +36,13 @@ export function ScrollScenes() {
     const stage = document.querySelector<HTMLElement>("[data-skill-stage]");
     const slides = stage ? all(stage, "[data-skill-slide]") : [];
     const tabs = stage ? all(stage, "[data-skill-tab]") : [];
+    const focusTitles = all(document, "[data-focus-weight]");
+    const edu = document.querySelector<HTMLElement>("[data-edu-stage]");
+    const eduTrack = edu?.querySelector<HTMLElement>("[data-edu-track]");
+    const eduItems = edu ? all(edu, "[data-edu-item]") : [];
+    const eduYears = edu ? all(edu, "[data-edu-year]") : [];
+    const wordmark = document.querySelector<HTMLElement>("[data-wordmark]");
+    const wordmarkLetters = wordmark ? all(wordmark, "[data-letter]") : [];
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     records.forEach((record) => { record.dataset.zone = "light"; });
@@ -171,6 +178,32 @@ export function ScrollScenes() {
         }
       }
 
+      // 05, 07: a title gains weight as it reaches the middle of the screen.
+      focusTitles.forEach((title) => {
+        const rect = title.getBoundingClientRect();
+        const distance = Math.abs(rect.top + rect.height / 2 - viewport / 2) / (viewport * 0.42);
+        title.style.fontVariationSettings = `"wght" ${Math.round(900 - 600 * clamp(distance))}`;
+      });
+
+      // 06: the scroll moves the years sideways.
+      if (edu && eduTrack) {
+        const total = clamp(-edu.getBoundingClientRect().top / Math.max(1, edu.offsetHeight - viewport));
+        const width = document.documentElement.clientWidth;
+        eduTrack.style.transform = `translate3d(${(-total * Math.max(0, eduTrack.scrollWidth - width)).toFixed(1)}px,0,0)`;
+        const current = total * (eduItems.length - 1);
+        eduYears.forEach((year, index) => setWeight(year, 1 - Math.abs(current - index)));
+      }
+
+      // Footer: the name rises out of the edge of the page.
+      if (wordmark) {
+        const left = root.scrollHeight - viewport - scrollY;
+        const progress = clamp(1 - left / Math.max(1, wordmark.offsetHeight * 1.4));
+        wordmarkLetters.forEach((letter, index) => {
+          const rise = clamp(progress * 1.8 - (index / wordmarkLetters.length) * 0.8);
+          letter.style.transform = `translate3d(0,${((1 - rise) * 100).toFixed(1)}%,0)`;
+        });
+      }
+
       // 08: the closing line gains the weight the opening lost.
       if (contact) {
         const rect = contact.getBoundingClientRect();
@@ -191,6 +224,13 @@ export function ScrollScenes() {
     const measure = () => {
       if (reduced) return request();
       lockWidths();
+      // A lighter title can wrap onto fewer lines; keep the height of the heaviest form.
+      focusTitles.forEach((title) => {
+        title.style.minHeight = "";
+        title.style.fontVariationSettings = `"wght" ${HEAVY}`;
+      });
+      const heights = focusTitles.map((title) => title.offsetHeight);
+      focusTitles.forEach((title, index) => { title.style.minHeight = `${heights[index]}px`; });
       // A panel taller than the screen sticks by its bottom edge, so nothing is cut off.
       panels.forEach((panel) => panel.style.setProperty("--stick", `${Math.min(0, innerHeight - panel.offsetHeight)}px`));
       request();

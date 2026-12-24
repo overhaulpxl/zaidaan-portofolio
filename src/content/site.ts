@@ -32,6 +32,9 @@ export type SiteConfig = {
   };
 };
 
+/** Year shown in the loader and the footer: the 2027 edition, then the current year. */
+export const editionYear = Math.max(2027, new Date().getFullYear());
+
 const whatsappNumber = "6285793719676";
 const whatsappMessage =
   "Hello Zaidaan, I found your portfolio and would like to discuss an opportunity.";

@@ -1,11 +1,8 @@
 import Image from "next/image";
 import { projectMedia } from "@/content/project-media";
 import { fetchProjects } from "@/lib/supabase/data";
+import { ProjectLinks } from "@/components/projects/project-links";
 import { TransitionLink } from "@/components/navigation/transition-link";
-
-function LinkArrow() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>;
-}
 
 export async function ProjectsSection() {
   const allProjects = await fetchProjects();
@@ -46,13 +43,7 @@ export async function ProjectsSection() {
                     <dt>Tech</dt><dd>{(project.featuredTechnologies ?? project.technologies).join(", ")}</dd>
                     <dt>Status</dt><dd>{project.status}</dd>
                   </dl>
-                  <div className="work-panel__links">
-                    {project.links?.map((link) => (
-                      link.href.startsWith("/") && !link.href.startsWith("//")
-                        ? <TransitionLink key={link.href} href={link.href}>{link.label}<LinkArrow /></TransitionLink>
-                        : <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<LinkArrow /></a>
-                    ))}
-                  </div>
+                  <ProjectLinks links={project.links} />
                 </div>
                 {media ? (
                   <div className="work-panel__media">

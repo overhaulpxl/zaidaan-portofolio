@@ -4,6 +4,9 @@ import { Footer } from "@/components/layout/footer";
 import { MiddlemanGalleryClient } from "@/components/middleman/middleman-gallery-client";
 import { MiddlemanVouches } from "@/components/middleman/middleman-vouches";
 import { fetchApprovedVouches } from "@/lib/supabase/data";
+import { ScrollLetters } from "@/components/motion/scroll-letters";
+import { ScrollScenes } from "@/components/motion/scroll-scenes";
+import { QuoteBand } from "@/components/motion/quote-band";
 import { siteConfig } from "@/content/site";
 import rawManifest from "@/content/testimonials-manifest.json";
 import type { TestimonialsManifest } from "@/types/middleman";
@@ -25,7 +28,7 @@ const galleryItems = (manifest.items || []).map((item) => ({
 }));
 
 const title = "Middleman Testimonials & Transaction Proofs — Zaidaan Zalfaa";
-const description = `Verified evidence and transaction screenshots from ${totalCount.toLocaleString()}+ completed middleman (escrow) services coordinated by Zaidaan Zalfaa.`;
+const description = `Verified evidence and transaction screenshots from ${totalCount.toLocaleString("en-US")}+ completed middleman (escrow) services coordinated by Zaidaan Zalfaa.`;
 const socialImageUrl = new URL("/middleman/opengraph-image", siteConfig.url).toString();
 
 export const metadata: Metadata = {
@@ -51,6 +54,9 @@ export const metadata: Metadata = {
 
 export default async function MiddlemanPage() {
   const approvedVouches = await fetchApprovedVouches();
+  const shortQuotes = [...new Set(approvedVouches.filter((vouch) => vouch.rating === 5).map((vouch) => vouch.comment.trim()))]
+    .filter((comment) => comment.length >= 6 && comment.length <= 24)
+    .slice(0, 12);
 
   const middlemanStructuredData = {
     "@context": "https://schema.org",
@@ -95,12 +101,13 @@ export default async function MiddlemanPage() {
           __html: JSON.stringify(middlemanStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <div id="top" className="flex min-h-screen flex-col overflow-x-hidden bg-[#f8f9fa] text-[#000000]">
+      <div id="top" className="flex min-h-screen flex-col overflow-x-clip bg-[#f8f9fa] text-[#000000]">
+      <ScrollScenes />
       <Header />
 
-      <main data-route-page="middleman" tabIndex={-1} className="flex-grow pt-[120px] pb-48 px-[5vw]">
+      <main data-route-page="middleman" tabIndex={-1} className="flex-grow pt-[120px] pb-24 px-[5vw]">
         {/* Editorial Heading & Metadata Rail */}
-        <div className="grid grid-cols-12 gap-6 md:gap-[2rem] mb-16 border-b border-black pb-12">
+        <div data-weight-scene className="grid grid-cols-12 gap-6 md:gap-[2rem] mb-16">
           <div className="col-span-12 lg:col-span-8">
             <span
               data-archive-meta
@@ -110,15 +117,16 @@ export default async function MiddlemanPage() {
             </span>
             <h1
               data-archive-heading
-              className="font-['Montserrat'] text-[clamp(2.75rem,6.4vw,6rem)] font-black uppercase leading-[0.95] tracking-[-0.03em] mb-6 break-words"
+              className="font-['Montserrat'] text-[clamp(2.1rem,6.4vw,6rem)] font-black uppercase leading-[0.95] tracking-[-0.03em] mb-6 break-words"
             >
-              TRANSACTION<br />TESTIMONIALS.
+              <span data-hero-shift><ScrollLetters text="TRANSACTION" /></span>{" "}
+              <span data-hero-shift><ScrollLetters text="TESTIMONIALS" /></span>
             </h1>
             <p
               data-archive-desc
               className="font-['Inter'] text-[15px] md:text-[17px] text-[#2c2d2e] max-w-2xl leading-relaxed"
             >
-              Every image in this archive is direct evidence from completed middleman (escrow) transactions coordinated by Zaidaan Zalfaa — known on Discord as lui — covering Indonesian domestic services and international cross-border trades. Buyer–seller communications, payment proofs, and account handovers are thoroughly verified before release.
+              Every image in this archive is direct evidence from completed middleman (escrow) transactions coordinated by Zaidaan Zalfaa — known on Discord as blur — covering Indonesian domestic services and international cross-border trades. Buyer–seller communications, payment proofs, and account handovers are thoroughly verified before release.
             </p>
           </div>
 
@@ -131,7 +139,7 @@ export default async function MiddlemanPage() {
                 TOTAL VERIFIED PROOFS
               </span>
               <span className="block font-['Montserrat'] text-[32px] font-black tracking-tight mt-1">
-                {totalCount.toLocaleString()}
+                {totalCount.toLocaleString("en-US")}
               </span>
             </div>
             <div className="border border-black p-3 bg-white text-[11px] font-['Inter'] font-semibold uppercase tracking-wider text-[#5c5f60]">
@@ -142,11 +150,13 @@ export default async function MiddlemanPage() {
                 KNOWN ON DISCORD AS
               </span>
               <span className="block font-['Montserrat'] text-[26px] font-black tracking-tight mt-1">
-                lui
+                blur
               </span>
             </div>
           </div>
         </div>
+
+        <div className="-mx-[5vw] mb-16"><QuoteBand quotes={shortQuotes} /></div>
 
         {/* Community Vouches & Reviews Section */}
         <MiddlemanVouches initialVouches={approvedVouches} />

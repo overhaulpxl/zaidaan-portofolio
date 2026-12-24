@@ -60,10 +60,24 @@
 .scroll-band__track:nth-child(2) { font-weight: 100; }
 
 /* Fixed chrome over dark scenes */
-[data-site-shell] > header, [data-site-shell] > header :is(a, button) { transition: background-color .3s ease, color .3s ease, border-color .3s ease, opacity .15s ease; }
-[data-header-dark] [data-site-shell] > header { background: #000; border-color: #333; }
-[data-header-dark] [data-site-shell] > header :is(a, button) { color: #fff; }
+.site-header, .site-header :is(a, button) { transition: background-color .3s ease, color .3s ease, border-color .3s ease, opacity .15s ease; }
+[data-header-dark] .site-header { background: #000; border-color: #333; }
+[data-header-dark] .site-header :is(a, button) { color: #fff; }
 [data-marker-dark] .chapter-indicator__label { color: #c9c9c9; }
 [data-marker-dark] .chapter-indicator__label strong { color: #fff; }
 [data-marker-dark] .chapter-indicator__rule { background: #444; }
 [data-marker-dark] .chapter-indicator__rule > span { background: #fff; }
+
+/* Lists rise as they enter, where the browser can tie an animation to the scroll */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .view-rise { animation: view-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    @keyframes view-rise { from { opacity: .15; transform: translate3d(0, 2.5rem, 0); } to { opacity: 1; transform: none; } }
+  }
+}
+
+/* Footer wordmark */
+.wordmark { overflow: clip; font: 900 17.6vw/.78 var(--font-display); letter-spacing: -.05em; user-select: none; }
+.wordmark .scroll-letters { display: flex; justify-content: space-between; }
+
+html:has(dialog[open]) { overflow: hidden; }

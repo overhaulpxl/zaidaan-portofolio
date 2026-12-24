@@ -3,6 +3,8 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { WorkArchiveClient } from "@/components/projects/work-archive-client";
 import { fetchProjects } from "@/lib/supabase/data";
+import { ScrollLetters } from "@/components/motion/scroll-letters";
+import { ScrollScenes } from "@/components/motion/scroll-scenes";
 import { siteConfig } from "@/content/site";
 
 const description = "Selected websites, Discord bots, and games by Zaidaan Zalfaa.";
@@ -75,17 +77,16 @@ export default async function WorkPage() {
           __html: JSON.stringify(workStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <div id="top" className="flex min-h-screen flex-col overflow-x-hidden bg-[#f8f9fa] text-[#000000]">
+      <div id="top" className="flex min-h-screen flex-col overflow-x-clip bg-[#f8f9fa] text-[#000000]">
+        <ScrollScenes />
         <Header />
-        
-        <main data-route-page="work" tabIndex={-1} className="flex-grow pt-[120px] pb-48 px-[5vw]">
+        <main data-route-page="work" tabIndex={-1} className="flex-grow pt-[140px] pb-24 px-[5vw]">
           {/* Chapter Header */}
-          <div data-archive-heading className="grid grid-cols-12 gap-6 md:gap-[2rem] mb-24">
-            <div className="col-span-12 md:col-span-8 md:col-start-2">
-              <h1 className="font-['Montserrat'] text-[48px] md:text-[80px] font-black uppercase leading-[1.05] tracking-[-0.02em]">
-                Project<br />Archive.
-              </h1>
-            </div>
+          <div data-archive-heading data-weight-scene className="mb-16 lg:mb-24">
+            <h1 className="font-['Montserrat'] text-[clamp(52px,11vw,176px)] font-black uppercase leading-[0.9] tracking-[-0.04em]">
+              <span data-hero-shift><ScrollLetters text="PROJECT" /></span>{" "}
+              <span data-hero-shift><ScrollLetters text="ARCHIVE" /></span>
+            </h1>
           </div>
 
           <div data-archive-content><WorkArchiveClient initialProjects={publishedProjects} /></div>

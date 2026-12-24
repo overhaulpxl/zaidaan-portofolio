@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo, useEffect, useCallback, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { FaDiscord, FaFacebook, FaCheck, FaTimes, FaChevronLeft, FaChevronRight, FaCalendarAlt, FaSearch } from "react-icons/fa";
+import { ModalDialog } from "@/components/ui/modal-dialog";
 import type { TestimonialItem } from "@/types/middleman";
 
 type Props = {
@@ -13,7 +13,7 @@ type Props = {
 
 const PAGE_SIZE = 36;
 const DISCORD_USERNAME = "c10h14n2overdose";
-const DISCORD_NICKNAME = "lui";
+const DISCORD_NICKNAME = "blur";
 const FACEBOOK_URL = "https://www.facebook.com/zxxllz/";
 const DEFAULT_STORAGE_BASE_URL =
   "https://pwjonnqmksqfbbxrbikm.supabase.co/storage/v1/object/public/testimonials";
@@ -41,12 +41,7 @@ const ALL_MONTHS = [
   { num: "12", label: "DEC" },
 ];
 
-const subscribe = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
-
 export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }: Props) {
-  const isClient = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const [copied, setCopied] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedYear, setSelectedYear] = useState<string>("ALL");
@@ -196,16 +191,6 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
     setActiveIndex(null);
   }, []);
 
-  // Lock body scroll when lightbox is active
-  useEffect(() => {
-    if (activeIndex !== null) {
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = "";
-      };
-    }
-  }, [activeIndex]);
-
   const nextImage = useCallback(() => {
     if (activeIndex === null) return;
     setImageLoading(true);
@@ -223,14 +208,13 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
     if (activeIndex === null) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowRight") nextImage();
       if (e.key === "ArrowLeft") prevImage();
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [activeIndex, closeLightbox, nextImage, prevImage]);
+  }, [activeIndex, nextImage, prevImage]);
 
   const activeItem = activeIndex !== null ? filteredItems[activeIndex] : null;
 
@@ -244,12 +228,12 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
   return (
     <div className="flex flex-col gap-12">
       {/* Contact & Verification Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border border-black p-6 bg-white">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <button
           type="button"
           onClick={handleCopyDiscord}
           className="flex items-center justify-between gap-4 border border-black p-5 text-left transition-colors hover:bg-black hover:text-white active:scale-[0.99] group"
-          aria-label="Copy Discord Username (lui)"
+          aria-label="Copy Discord username (blur)"
         >
           <div className="flex items-center gap-4">
             <FaDiscord className="size-6 shrink-0" aria-hidden="true" />
@@ -297,7 +281,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
             </div>
           </div>
           <span className="font-['Inter'] text-[11px] font-bold uppercase tracking-wider text-[#5c5f60] group-hover:text-white">
-            OPEN PROFILE ↗
+            OPEN PROFILE
           </span>
         </a>
       </div>
@@ -312,6 +296,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <button
             type="button"
             onClick={() => handleCategoryChange("ALL")}
+            aria-pressed={selectedCategory === "ALL"}
             className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedCategory === "ALL" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
@@ -321,6 +306,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <button
             type="button"
             onClick={() => handleCategoryChange("HIGH_VALUE")}
+            aria-pressed={selectedCategory === "HIGH_VALUE"}
             className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedCategory === "HIGH_VALUE" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
@@ -330,6 +316,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <button
             type="button"
             onClick={() => handleCategoryChange("DOMESTIC")}
+            aria-pressed={selectedCategory === "DOMESTIC"}
             className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedCategory === "DOMESTIC" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
@@ -339,6 +326,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <button
             type="button"
             onClick={() => handleCategoryChange("INTERNATIONAL")}
+            aria-pressed={selectedCategory === "INTERNATIONAL"}
             className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedCategory === "INTERNATIONAL" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
@@ -356,6 +344,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
             <button
               type="button"
               onClick={() => handleYearChange("ALL")}
+              aria-pressed={selectedYear === "ALL"}
               className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
                 selectedYear === "ALL" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
               }`}
@@ -369,6 +358,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                   key={yr}
                   type="button"
                   onClick={() => handleYearChange(yr)}
+                  aria-pressed={selectedYear === yr}
                   className={`px-4 py-2 font-['Inter'] text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
                     selectedYear === yr ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
                   }`}
@@ -387,7 +377,8 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 value={searchDate}
                 onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search date (e.g. 2026-11 or YYYY-MM-DD)..."
-                className="w-full border border-black bg-white px-4 py-2.5 pl-10 font-['Inter'] text-[13px] text-black placeholder:text-[#8c8c8c] focus:outline-none focus:ring-1 focus:ring-black"
+                className="w-full border border-black bg-white px-4 py-2.5 pl-10 font-['Inter'] text-[13px] text-black placeholder:text-[#5c5f60] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                aria-label="Search by date"
               />
               <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 size-3.5 text-[#5c5f60]" />
               {searchDate && (
@@ -412,6 +403,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <button
             type="button"
             onClick={() => handleMonthChange("ALL")}
+            aria-pressed={selectedMonth === "ALL"}
             className={`px-3 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedMonth === "ALL" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
@@ -429,6 +421,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 type="button"
                 disabled={isDisabled}
                 onClick={() => handleMonthChange(m.num)}
+                aria-pressed={isSelected}
                 className={`px-2.5 sm:px-3 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-bold uppercase tracking-widest border transition-colors ${
                   isSelected
                     ? "border-black bg-black text-white"
@@ -446,7 +439,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
 
         {/* Filter Summary Status */}
         <div className="flex items-center justify-between text-[12px] font-['Inter'] text-[#5c5f60] uppercase tracking-wider">
-          <span>
+          <span role="status">
             RECORDED ARCHIVE · SHOWING {filteredItems.length} OF {totalCount} TRANSACTIONS
           </span>
           {(selectedCategory !== "ALL" || selectedYear !== "ALL" || selectedMonth !== "ALL" || searchDate) && (
@@ -490,17 +483,17 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 onClick={() => openLightbox(idx)}
                 onContextMenu={blockImageInteraction}
                 onDragStart={blockImageInteraction}
-                className="group relative flex flex-col border border-black bg-white p-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-1 focus-visible:outline-black active:scale-[0.98] select-none"
+                className="view-rise group relative flex flex-col border border-black bg-white p-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-1 focus-visible:outline-black active:scale-[0.98] select-none"
               >
                 <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#e9ecef] select-none">
                   <div className="absolute top-2 right-2 z-10 flex flex-col gap-1 items-end">
                     {item.category === "international" && (
-                      <span className="border border-black bg-black px-1.5 py-0.5 font-['Inter'] text-[9px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="border border-black bg-black px-1.5 py-0.5 font-['Inter'] text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
                         INTL
                       </span>
                     )}
                     {item.highValue && (
-                      <span className="border border-black bg-white px-1.5 py-0.5 font-['Inter'] text-[9px] font-bold uppercase tracking-wider text-black shadow-sm">
+                      <span className="border border-black bg-white px-1.5 py-0.5 font-['Inter'] text-[10px] font-bold uppercase tracking-wider text-black shadow-sm">
                         HIGH NOMINAL
                       </span>
                     )}
@@ -533,7 +526,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[11px] font-['Inter'] font-semibold text-[#5c5f60]">
                   <span className="truncate">{dateDisplay}</span>
-                  <span className="text-[10px] text-[#8c8c8c]">VIEW ↗</span>
+                  <span className="text-[11px] text-[#5c5f60]">VIEW</span>
                 </div>
               </button>
             );
@@ -555,12 +548,12 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
       )}
 
       {/* Zero-Dependency Lightbox Modal */}
-      {isClient && activeItem && activeIndex !== null
-        ? createPortal(
-            <div
-              role="dialog"
-              aria-modal="true"
-              className="fixed inset-0 z-[80] flex flex-col bg-black text-white"
+      {activeItem && activeIndex !== null
+        ? (
+            <ModalDialog
+              label="Transaction proof"
+              onClose={closeLightbox}
+              className="flex flex-col bg-black text-white"
             >
               {/* Top Bar */}
               <div className="flex items-center justify-between border-b border-[#2c2c2c] px-4 py-3 sm:px-6 sm:py-4 bg-black">
@@ -588,7 +581,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                   className="flex items-center gap-2 border border-[#4a4a4a] px-3.5 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-black shrink-0 cursor-pointer"
                   aria-label="Close image viewer"
                 >
-                  <FaTimes className="size-3.5" /> CLOSE [ESC]
+                  <FaTimes className="size-3.5" /> CLOSE<span className="hidden sm:inline">[ESC]</span>
                 </button>
               </div>
 
@@ -620,7 +613,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                   {imageLoading && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
                       <div className="size-7 animate-spin rounded-full border-2 border-white/20 border-t-white" />
-                      <span className="font-['Inter'] text-[10px] uppercase tracking-widest text-[#8c8c8c]">
+                      <span className="font-['Inter'] text-[10px] uppercase tracking-widest text-[#a8a8a8]">
                         LOADING EVIDENCE...
                       </span>
                     </div>
@@ -639,7 +632,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                       className={`max-h-[80vh] w-auto max-w-full object-contain shadow-2xl border border-[#2c2c2c] select-none transition-opacity duration-200 ${imageLoading ? "opacity-0" : "opacity-100"}`}
                     />
                   ) : (
-                    <div className="p-8 text-center text-[#8c8c8c]">Image unavailable</div>
+                    <div className="p-8 text-center text-[#a8a8a8]">Image unavailable</div>
                   )}
                   {/* Interaction barrier over the full-size proof image */}
                   <div
@@ -665,12 +658,11 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
               </div>
 
               {/* Bottom Bar */}
-              <div className="flex items-center justify-between border-t border-[#2c2c2c] px-4 py-2.5 sm:px-6 sm:py-3 text-[11px] font-['Inter'] text-[#8c8c8c] bg-black">
+              <div className="flex items-center justify-between border-t border-[#2c2c2c] px-4 py-2.5 sm:px-6 sm:py-3 text-[11px] font-['Inter'] text-[#a8a8a8] bg-black">
                 <span className="truncate">PROTECTED BY WATERMARK · SENSITIVE DATA REDACTED</span>
                 <span className="hidden sm:inline shrink-0">USE ARROW KEYS [← / →] TO NAVIGATE</span>
               </div>
-            </div>,
-            document.body,
+            </ModalDialog>
           )
         : null}
     </div>

@@ -1,15 +1,14 @@
 import { FaFileDownload, FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiLinktree } from "react-icons/si";
-import { siteConfig } from "@/content/site";
+import { ScrollLetters } from "@/components/motion/scroll-letters";
+import { editionYear, siteConfig } from "@/content/site";
 
 const iconLinkClass =
-  "inline-flex size-11 shrink-0 items-center justify-center bg-transparent text-black outline-none transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-black";
+  "inline-flex size-11 shrink-0 items-center justify-center bg-transparent text-white outline-none transition-[opacity,transform] duration-200 hover:-translate-y-0.5 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="mt-auto w-full border-t border-black bg-[#f1f2f3] px-[5vw] text-black">
+    <footer className="mt-auto w-full bg-black px-[5vw] text-white" data-zone="dark">
       <div className="py-8 md:py-12">
         <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between md:gap-12">
           <div className="flex min-w-0 flex-col">
@@ -23,7 +22,7 @@ export function Footer() {
               </svg>
               <span className="whitespace-nowrap font-['Montserrat'] text-[24px] font-black uppercase tracking-wide">ZAIDAAN</span>
             </a>
-            <span className="mt-2 font-['Inter'] text-[14px] text-[#5c5f60]">{siteConfig.location.label}</span>
+            <span className="mt-2 font-['Inter'] text-[14px] text-[#b8b8b8]">{siteConfig.location.label}</span>
           </div>
 
           <nav aria-label="Footer links" className="flex max-w-full items-center gap-3">
@@ -44,8 +43,9 @@ export function Footer() {
           </nav>
         </div>
 
-        <p className="mt-8 font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#5c5f60] md:mt-10">© {currentYear} Zaidaan Zalfaa</p>
+        <p className="mt-8 font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#b8b8b8] md:mt-10">© {editionYear} Zaidaan Zalfaa</p>
       </div>
+      <div className="wordmark" data-wordmark aria-hidden="true"><ScrollLetters text="ZAIDAAN" /></div>
     </footer>
   );
 }

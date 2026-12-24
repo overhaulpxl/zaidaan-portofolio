@@ -1,5 +1,6 @@
 "use client";
 
+import { editionYear } from "@/content/site";
 import { useEffect, useState } from "react";
 import "./critical-readiness-loader.css";
 
@@ -138,7 +139,7 @@ export function CriticalReadinessLoader() {
       <div className="editorial-loader__meta">
         <span>ZAIDAAN</span>
         <span>PERSONAL PORTFOLIO</span>
-        <span>2026</span>
+        <span>{editionYear}</span>
       </div>
 
       <div className="editorial-loader__stage">
