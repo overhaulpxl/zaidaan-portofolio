@@ -121,18 +121,14 @@ html:has(dialog[open]) { overflow: hidden; }
    Uses `translate`, so it adds to the transforms of the entrances. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .tool-group h3, .proof-filters > *, .work-filter, .edu-stage__text, #credentials aside li, #credentials ol li > span,
-    .work-panel:last-child .min-w-0, footer .drift {
+    .tool-group h3, .proof-filters > *, .work-filter, .edu-stage__text, .work-panel:last-child .min-w-0 {
       animation: drift linear both; animation-timeline: view(); animation-range: cover;
     }
     @keyframes drift { from { translate: var(--dx, 0) var(--dy, 0); } to { translate: calc(var(--dx, 0px) * -1) calc(var(--dy, 0px) * -1); } }
     .tool-group h3 { --dx: 2vw; }
     .proof-filters > *, .work-filter { --dx: min(1vw, .75rem); }
     .proof-filters > :nth-child(even) { --dx: max(-1vw, -.75rem); }
-    #credentials aside li { --dy: 1.25rem; }
-    #credentials ol li > span { --dy: 1.5rem; }
     .work-panel:last-child .min-w-0 { --dy: 2.5rem; }
-    footer .drift { --dy: 1rem; }
 
     /* What the first screen shows leaves sideways, one row after another. */
     [data-hero-context] > div > div, [data-archive-rail] > div, .drift-out { animation: drift-out linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }

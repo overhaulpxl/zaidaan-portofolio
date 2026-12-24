@@ -60,10 +60,6 @@ export function ChapterMotion() {
 
     roles("#education > div:first-child > div:first-child", "education-header");
 
-    roles("#credentials > div:first-child", "credentials-header");
-    roles("#credentials > div:last-child > div", "certifications-column");
-    roles("#credentials > div:last-child > aside", "organizations-column");
-    roles("#credentials ol:first-of-type > li", "certificate-record");
 
     roles("#contact [class*='md:hidden'], #contact [class*='md:block']", "contact-cue");
     roles("#contact [data-contact-line]", "contact-line");

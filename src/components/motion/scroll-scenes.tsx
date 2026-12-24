@@ -56,6 +56,7 @@ export function ScrollScenes() {
     const eduYears = edu ? all(edu, "[data-edu-year]") : [];
     const wordmark = document.querySelector<HTMLElement>("[data-wordmark]");
     const wordmarkLetters = wordmark ? all(wordmark, "[data-letter]") : [];
+    const certs = all(document, "[data-cert]");
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     records.forEach((record) => { record.dataset.zone = "light"; });
@@ -95,7 +96,7 @@ export function ScrollScenes() {
     };
 
     // Every box is measured once, before anything is written, so a frame costs one layout.
-    const watched = [...new Set([hero, wordmark, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...tools, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
+    const watched = [...new Set([hero, wordmark, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...tools, ...certs, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
       .filter((element) => element !== null);
     let boxes = new Map<Element, DOMRect>();
     const readBoxes = () => { boxes = new Map([...watched, ...nearRows].map((element) => [element, element.getBoundingClientRect()])); };
@@ -246,6 +247,15 @@ export function ScrollScenes() {
         const distance = Math.abs(rect.top + rect.height / 2 - viewport / 2) / (viewport * 0.3);
         row.style.setProperty("--near", clamp(1 - distance).toFixed(3));
       }
+
+      // 07: every certificate swings in and lands on the previous one, which sinks a little.
+      certs.forEach((cert, index) => {
+        const rect = boxOf(cert);
+        const next = certs[index + 1];
+        const covered = next ? clamp((rect.bottom - boxOf(next).top) / rect.height) : 0;
+        cert.style.setProperty("--land", clamp((viewport - rect.top) / (viewport * 0.72)).toFixed(3));
+        cert.style.setProperty("--covered", covered.toFixed(3));
+      });
 
       // 01, 02, 05, 07: a title gains weight as it reaches the middle of the screen.
       focusTitles.forEach((title) => {
