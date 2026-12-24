@@ -61,10 +61,6 @@ export function ChapterMotion() {
     roles("#education > div:first-child > div:first-child", "education-header");
 
 
-    roles("#contact [class*='md:hidden'], #contact [class*='md:block']", "contact-cue");
-    roles("#contact [data-contact-line]", "contact-line");
-    roles("#contact h2 + p", "contact-support");
-    roles("#contact a, #contact button", "contact-action");
     const records = [...document.querySelectorAll<HTMLElement>("#experience article")];
     let raf = 0;
     const update = () => {

@@ -84,13 +84,6 @@ html:has(dialog[open]) { overflow: hidden; }
 /* 02: how far into the job the reader is */
 .scroll-scenes #experience article[data-reading]::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: #fff; transform: scaleX(var(--read, 0)); transform-origin: left; }
 
-/* 08: the closing chapter turns black and runs into the footer */
-#contact { transition: background-color .5s ease; }
-#contact :is(h2, h3, p, svg, a, button) { transition: color .5s ease, border-color .5s ease, opacity .5s ease, transform .55s var(--scene-ease); }
-.scroll-scenes #contact[data-zone="dark"] { background: #000; }
-.scroll-scenes #contact[data-zone="dark"] :is(h2, h3, svg) { color: #fff; }
-.scroll-scenes #contact[data-zone="dark"] p { color: #c9c9c9; }
-.scroll-scenes #contact[data-zone="dark"] :is(a, button) { border-color: #fff; background: transparent; }
 
 /* Reviews */
 .near-row { position: relative; border-bottom: 1px solid #c4c6c8; }

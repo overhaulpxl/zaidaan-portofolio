@@ -276,51 +276,6 @@
 }
 
 /* 07 — Chapter 07: Credentials & Involvement */
-/* 08 — Chapter 08: Contact */
-#contact [data-scene-role="contact-cue"] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.4s ease, transform 0.5s var(--scene-ease);
-}
-#contact.scene-approach [data-scene-role="contact-cue"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#contact [data-scene-role="contact-line"] {
-  display: block;
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.55s ease, transform 0.65s var(--scene-ease);
-}
-#contact.scene-established [data-scene-role="contact-line"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-#contact [data-scene-role="contact-line"]:nth-child(2) { transition-delay: 80ms; }
-#contact [data-scene-role="contact-line"]:nth-child(3) { transition-delay: 160ms; }
-
-#contact [data-scene-role="contact-support"] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.5s ease 0.12s, transform 0.6s var(--scene-ease) 0.12s;
-}
-#contact.scene-content [data-scene-role="contact-support"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#contact [data-scene-role="contact-action"] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.45s ease, transform 0.55s var(--scene-ease);
-}
-#contact.scene-content [data-scene-role="contact-action"] {
-  opacity: 1;
-  transform: translateY(0);
-}
-#contact [data-scene-role="contact-action"]:nth-child(2) { transition-delay: 100ms; }
-
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after {
     animation-duration: 0.01ms !important;

@@ -27,7 +27,8 @@ export function ScrollScenes() {
     const band = document.querySelector<HTMLElement>("[data-band]");
     const heroLines = hero ? all(hero, "[data-hero-shift]") : [];
     const heroLetters = heroLines.map((line) => all(line, "[data-letter]"));
-    const contactLetters = contact ? all(contact, "[data-letter]") : [];
+    const contactLetters = contact ? all(contact, "[data-contact-title] [data-letter]") : [];
+    const contactTrack = contact?.querySelector<HTMLElement>("[data-contact-track]");
     const words = ink ? all(ink, "[data-ink-word]") : [];
     const records = all(document, "#experience article");
     const panels = all(document, "[data-work-panel]");
@@ -60,7 +61,7 @@ export function ScrollScenes() {
     const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     records.forEach((record) => { record.dataset.zone = "light"; });
-    if (contact) contact.dataset.zone = "light";
+    if (contact && !reduced) contact.dataset.zone = "light";
     const zones = all(document, "[data-zone]");
     let raf = 0;
     let lastScroll = scrollY;
@@ -96,7 +97,7 @@ export function ScrollScenes() {
     };
 
     // Every box is measured once, before anything is written, so a frame costs one layout.
-    const watched = [...new Set([hero, wordmark, portrait, ink, band, stage, edu, contact, ...records, ...panels, ...tools, ...certs, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
+    const watched = [...new Set([hero, wordmark, portrait, ink, band, stage, edu, contact, contactTrack ?? null, ...records, ...panels, ...tools, ...certs, ...focusTitles, ...headings.map(({ heading }) => heading), ...zones])]
       .filter((element) => element !== null);
     let boxes = new Map<Element, DOMRect>();
     const readBoxes = () => { boxes = new Map([...watched, ...nearRows].map((element) => [element, element.getBoundingClientRect()])); };
@@ -297,16 +298,19 @@ export function ScrollScenes() {
         });
       }
 
-      // 08: the closing line gains the weight the opening lost.
-      if (contact) {
-        const rect = boxOf(contact);
-        contact.dataset.zone = rect.top <= viewport * 0.4 ? "dark" : "light";
-        // The page may run out of scroll before the section reaches the top.
-        const travelled = viewport - rect.top;
-        const progress = clamp(travelled / Math.min(viewport * 0.9, travelled + left));
+      // 08: the window opens before the section arrives, then the letters gather into the line.
+      if (contact && contactTrack && boxOf(contactTrack).top < viewport * 1.5 && boxOf(contactTrack).bottom > 0) {
+        const rect = boxOf(contactTrack);
+        const open = smooth(clamp((viewport - rect.top) / (viewport - 110)));
+        contact.style.setProperty("--open", open.toFixed(4));
+        contact.dataset.zone = open > 0.97 ? "dark" : "light";
+        const gathered = clamp((viewport * 0.6 - rect.top) / (viewport * 0.6 + (rect.height - viewport) * 0.7));
         const thin = pointerThin(contactLetters, rect);
         contactLetters.forEach((letter, index) => {
-          setWeight(letter, Math.min(progress * 2 - index / contactLetters.length, 1 - (thin?.[index] ?? 0)));
+          const own = smooth(clamp(gathered * 1.5 - ((index * 5) % contactLetters.length) / contactLetters.length * 0.5));
+          const loose = 1 - own;
+          letter.style.transform = `translate3d(${(Math.sin(index * 1.9) * 7 * loose).toFixed(2)}vw,${(Math.sin(index * 2.4 + 1) * 15 * loose).toFixed(2)}svh,0) rotate(${(Math.sin(index * 1.7) * 40 * loose).toFixed(1)}deg)`;
+          setWeight(letter, Math.min(own, 1 - (thin?.[index] ?? 0)));
         });
       }
 

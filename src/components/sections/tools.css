@@ -5,12 +5,14 @@
 .tool-group li > * { transform: translate3d(calc(var(--near, 0) * clamp(.35rem, 1.6vw, 1.75rem)), 0, 0); }
 .tool-inline { flex: none; width: 1.75rem; height: 1.75rem; }
 .scroll-scenes .tool-inline { transform: translate3d(calc(var(--near, 0) * .35rem), 0, 0) scale(calc(1 + var(--near, 0) * .35)); }
-.tool-inline svg, .tool-stage svg { display: block; width: 100%; height: 100%; }
+.tool-inline img, .tool-stage img { display: block; width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) brightness(.72) contrast(2.3); }
+/* Dark tiles with a mid-tone sign need less contrast to stay readable. */
+:is(.tool-inline, .tool-stage) img:is([src*="after-effects"], [src*="photoshop"]) { filter: grayscale(1) contrast(1.3); }
 .tool-stage { display: none; }
 
 @media (min-width: 1024px) {
-  .scroll-scenes .tool-inline { display: none; }
-  .scroll-scenes .tool-stage { position: relative; display: block; width: min(26vw, calc(100svh - 24rem)); min-width: 11rem; aspect-ratio: 1; margin-top: 2.5rem; overflow: hidden; background: #000; color: #fff; }
+  .tool-inline { width: 2.75rem; height: 2.75rem; }
+  .scroll-scenes .tool-stage { position: relative; display: block; width: min(26vw, calc(100svh - 24rem)); min-width: 11rem; aspect-ratio: 1; margin-top: 2.5rem; overflow: hidden; background: #fff; border: 1px solid #000; }
   .tool-stage > span { position: absolute; inset: 24%; width: 52%; height: 52%; transform: translate3d(0, 190%, 0) rotate(-12deg); visibility: hidden; transition: transform .5s cubic-bezier(.16, 1, .3, 1), visibility 0s .5s; }
   .tool-stage > span[data-passed] { transform: translate3d(0, -190%, 0) rotate(12deg); }
   .tool-stage > span[data-active] { transform: none; visibility: visible; transition-delay: 0s; }
