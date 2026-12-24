@@ -8,7 +8,7 @@ import { ScrollScenes } from "@/components/motion/scroll-scenes";
 import { siteConfig } from "@/content/site";
 
 const description = "Selected websites, Discord bots, and games by Zaidaan Zalfaa.";
-const socialImageUrl = new URL("/work/opengraph-image", siteConfig.url).toString();
+const socialImageUrl = new URL("/images/og-work.jpg", siteConfig.url).toString();
 
 export const metadata: Metadata = {
   title: { absolute: "Project Archive — Zaidaan Zalfaa" },
@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/work`,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
-    images: [{ url: socialImageUrl, alt: `${siteConfig.name} project archive` }],
+    images: [{ url: socialImageUrl, width: 1200, height: 630, alt: "Project archive: screenshots of Aeralis, Blackroom Protocol and NOIRÉL" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Project Archive — Zaidaan Zalfaa",
     description,
-    images: [{ url: socialImageUrl, alt: `${siteConfig.name} project archive` }],
+    images: [{ url: socialImageUrl, width: 1200, height: 630, alt: "Project archive: screenshots of Aeralis, Blackroom Protocol and NOIRÉL" }],
   },
 };
 
