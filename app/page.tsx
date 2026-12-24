@@ -11,6 +11,8 @@ import { Footer } from "@/components/layout/footer";
 import { StructuredData } from "@/components/seo/structured-data";
 import { fetchSiteSettings } from "@/lib/supabase/data";
 
+import { ScrollBand } from "@/components/motion/scroll-band";
+import { ScrollScenes } from "@/components/motion/scroll-scenes";
 import { ChapterMotion } from "@/components/motion/chapter-motion";
 import { ChapterIndicator } from "@/components/navigation/chapter-indicator";
 
@@ -23,18 +25,20 @@ export default async function Home() {
     <>
       <StructuredData whatsappVisible={whatsappVisible} contactEmail={contactEmail} />
       <ChapterMotion />
+      <ScrollScenes />
       <ChapterIndicator />
       <div id="top" data-site-shell className="flex min-h-full flex-col bg-[#f8f9fa] text-[#1b1b1b]">
         <a href="#main-content" className="sr-only focus:not-sr-only">
           Skip to content
         </a>
         <Header />
-        <main id="main-content" data-route-page="home" className="w-full flex-1 overflow-x-hidden" tabIndex={-1}>
+        <main id="main-content" data-route-page="home" className="w-full flex-1 overflow-x-clip" tabIndex={-1}>
           <HeroSection />
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />
           <SkillsSection />
+          <ScrollBand />
           <ToolsSection />
           <EducationSection />
           <ContactSection whatsappVisible={whatsappVisible} contactEmail={contactEmail} />

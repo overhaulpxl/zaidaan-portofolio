@@ -55,11 +55,8 @@ export function ChapterMotion() {
     roles("#selected-work > div:first-child p", "work-cue");
     roles("#selected-work h2", "work-title");
     roles("#selected-work a[href='/work']", "work-link");
-    roles("#selected-work > div:last-child > div", "work-grid");
-    roles("#selected-work article", "work-cell");
 
     roles("#skills > div > div:first-child", "skills-header");
-    roles("#skills [class*='md:grid-cols-3'] > div", "skill-column");
 
     roles("#tools > div > div:first-child", "tools-header");
     roles("#tools [class*='border-b'][class*='grid']", "tool-group");

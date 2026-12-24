@@ -1,5 +1,6 @@
 import { profile } from "@/content/profile";
 import { siteConfig } from "@/content/site";
+import { ScrollLetters } from "@/components/motion/scroll-letters";
 
 export function HeroSection() {
   return (
@@ -7,7 +8,8 @@ export function HeroSection() {
       <div data-hero-content className="grid min-w-0 max-w-full grid-cols-12 gap-6 md:gap-[2rem] items-end w-full">
         <div data-hero-name className="col-span-12 min-w-0 w-full max-w-[90vw] lg:max-w-none lg:col-span-8 flex flex-col gap-6">
           <h1 className="font-['Montserrat'] text-[48px] md:text-[80px] lg:text-[120px] font-black leading-[0.9] tracking-[-0.04em] text-black uppercase break-words [transform-style:preserve-3d]">
-            <span data-hero-line="1">ZAIDAAN</span><span data-hero-line="2">ZALFAA</span>
+            <span data-hero-line="1"><span data-hero-shift><ScrollLetters text="ZAIDAAN" /></span></span>{" "}
+            <span data-hero-line="2"><span data-hero-shift><ScrollLetters text="ZALFAA" /></span></span>
           </h1>
           <div data-hero-actions className="flex flex-col sm:flex-row gap-6 mt-4">
             <a href="#selected-work" className="group bg-black text-white font-['Inter'] text-[14px] font-semibold uppercase px-8 py-4 hover:bg-[#1b1b1b] transition-colors flex items-center justify-center gap-2">

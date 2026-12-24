@@ -1,5 +1,11 @@
+import Image from "next/image";
+import { projectMedia } from "@/content/project-media";
 import { fetchProjects } from "@/lib/supabase/data";
 import { TransitionLink } from "@/components/navigation/transition-link";
+
+function LinkArrow() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>;
+}
 
 export async function ProjectsSection() {
   const allProjects = await fetchProjects();
@@ -8,7 +14,7 @@ export async function ProjectsSection() {
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
   return (
-    <section id="selected-work" className="w-full scroll-mt-24 py-14 lg:scroll-mt-28 lg:py-20 relative">
+    <section id="selected-work" className="w-full scroll-mt-24 pt-14 lg:scroll-mt-28 lg:pt-20 relative">
       <div className="px-[5vw] mb-12 relative">
         <span id="projects" className="absolute -top-28 pointer-events-none" aria-hidden="true" />
         <div className="grid grid-cols-12 gap-6 md:gap-[2rem] items-end">
@@ -25,60 +31,38 @@ export async function ProjectsSection() {
         </div>
       </div>
 
-      <div className="px-[5vw]">
-        <div data-scene-role="work-grid" className="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-black">
-          {featuredProjects.map((project, index) => (
-            <article key={project.slug} data-scene-role="work-cell" className="p-8 border-r border-b border-black flex flex-col justify-between min-h-[400px] hover:bg-[#f3f3f4] transition-all duration-300 group/card">
-              <div>
-                <div className="flex items-start justify-between gap-6 mb-4">
-                  <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest shrink-0">{String(index + 1).padStart(3, "0")}</span>
-                  <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest text-right">{project.category}</span>
+      <div data-work-stack>
+        {featuredProjects.map((project, index) => {
+          const media = project.media ?? projectMedia[project.slug];
+          return (
+            <article key={project.slug} className="work-panel" data-work-panel data-zone={index % 2 ? "light" : "dark"}>
+              <div className="work-panel__inner">
+                <div className="min-w-0">
+                  <h3>{project.title}</h3>
+                  <p className="work-panel__copy">{project.description}</p>
+                  <dl>
+                    <dt>Type</dt><dd>{project.category}</dd>
+                    <dt>Role</dt><dd>{project.role}</dd>
+                    <dt>Tech</dt><dd>{(project.featuredTechnologies ?? project.technologies).join(", ")}</dd>
+                    <dt>Status</dt><dd>{project.status}</dd>
+                  </dl>
+                  <div className="work-panel__links">
+                    {project.links?.map((link) => (
+                      link.href.startsWith("/") && !link.href.startsWith("//")
+                        ? <TransitionLink key={link.href} href={link.href}>{link.label}<LinkArrow /></TransitionLink>
+                        : <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<LinkArrow /></a>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="font-['Montserrat'] text-[32px] md:text-[40px] font-black text-black uppercase mb-6 tracking-[-0.02em] leading-tight transition-transform duration-200 group-hover/card:translate-x-1">{project.title}</h3>
-                <p className="font-['Inter'] text-[16px] text-[#4c4546] leading-relaxed mb-8 max-w-md">{project.description}</p>
-              </div>
-
-              <div>
-                <div className="w-full h-px bg-black opacity-20 mb-4" />
-                <div className="flex flex-wrap gap-x-6 gap-y-2 mb-8">
-                  <span className="font-['Inter'] text-[11px] font-bold text-[#5c5f60] uppercase tracking-wider">STATUS: {project.status}</span>
-                  <span className="font-['Inter'] text-[11px] font-bold text-[#5c5f60] uppercase tracking-wider">ROLE: {project.role}</span>
-                  <span className="font-['Inter'] text-[11px] font-bold text-[#5c5f60] uppercase tracking-wider">TECH: {(project.featuredTechnologies ?? project.technologies).join(" · ")}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4">
-                  {project.links?.map((link) => {
-                    const isInternal = link.href.startsWith("/") && !link.href.startsWith("//");
-                    if (isInternal) {
-                      return (
-                        <TransitionLink
-                          key={link.href}
-                          href={link.href}
-                          className="font-['Inter'] text-[12px] font-bold text-black uppercase flex items-center gap-1.5 hover:opacity-70 transition-all group/link w-max"
-                        >
-                          <span>{link.label}</span>
-                          <svg className="w-4 h-4 group-hover/link:translate-x-1.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-                        </TransitionLink>
-                      );
-                    }
-                    return (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-['Inter'] text-[12px] font-bold text-black uppercase flex items-center gap-1.5 hover:opacity-70 transition-all group/link w-max"
-                      >
-                        <span>{link.label}</span>
-                        <svg className="w-4 h-4 group-hover/link:translate-x-1.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-                      </a>
-                    );
-                  })}
-                </div>
+                {media ? (
+                  <div className="work-panel__media">
+                    <Image src={media.src} alt={media.alt} width={media.width} height={media.height} sizes="(min-width: 1024px) 50vw, 90vw" />
+                  </div>
+                ) : null}
               </div>
             </article>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

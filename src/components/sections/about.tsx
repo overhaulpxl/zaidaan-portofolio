@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { profile } from "@/content/profile";
 
 export function AboutSection() {
@@ -16,7 +16,7 @@ export function AboutSection() {
           <span className="font-['Montserrat'] text-[24px] font-semibold text-black uppercase tracking-wide">IDENTITY</span>
         </div>
 
-        <div className="aspect-[3/4] min-w-0 w-full max-w-full flex justify-center lg:justify-end items-center relative mb-10 lg:mb-0">
+        <div data-portrait className="aspect-[3/4] min-w-0 w-full max-w-full flex justify-center lg:justify-end items-center relative mb-10 lg:mb-0">
           <div className="relative h-full w-full overflow-hidden border border-black bg-[#e8e8e8]">
             {portraitError ? (
               <div className="flex h-full w-full items-center justify-center p-8">
@@ -48,9 +48,11 @@ export function AboutSection() {
             <span className="lg:block lg:whitespace-nowrap">ZAIDAAN ZALFAA?</span>
           </h2>
 
-          <div className="w-full min-w-0 max-w-2xl mb-12 lg:mb-16">
+          <div data-ink className="w-full min-w-0 max-w-2xl mb-12 lg:mb-16">
             {profile.about.map((paragraph) => (
-              <p key={paragraph} className="max-w-full break-words font-['Inter'] text-[18px] text-[#4c4546] leading-relaxed mb-6 last:mb-0">{paragraph}</p>
+              <p key={paragraph} className="max-w-full break-words font-['Inter'] text-[18px] text-[#4c4546] leading-relaxed mb-6 last:mb-0">
+                {paragraph.split(" ").map((word, index) => <Fragment key={index}><span data-ink-word>{word}</span>{" "}</Fragment>)}
+              </p>
             ))}
           </div>
 

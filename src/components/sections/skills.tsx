@@ -1,34 +1,50 @@
+import type { CSSProperties } from "react";
 import { skillGroups } from "@/content/skills";
+import { SkillDiagram } from "./skill-diagram";
+import "./skills.css";
 
+/** Pinned stage driven by scroll-scenes.tsx. Without it the groups are a plain list. */
 export function SkillsSection() {
   const orderedGroups = [...skillGroups].sort((a, b) => a.sortOrder - b.sortOrder);
 
   return (
-    <section id="skills" className="w-full px-[5vw] py-14 lg:py-20 flex flex-col">
-      <div className="w-full flex flex-col">
-        <div className="border-b border-black pb-8 mb-16">
+    <section id="skills" className="w-full pt-14 lg:pt-20">
+      <div className="px-[5vw]">
+        <div className="pb-10 lg:pb-14">
           <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] block mb-4 uppercase tracking-widest">CHAPTER 04 / SKILLS</span>
           <h2 className="font-['Montserrat'] text-[48px] lg:text-[80px] font-black text-black uppercase leading-[1] tracking-[-0.02em]">SKILLS</h2>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-[2rem] items-start w-full">
-          {orderedGroups.map((group, index) => (
-            <div key={group.title} className="flex flex-col gap-6 min-w-0">
-              <div className="border-b border-black pb-4">
-                <h3 className="font-['Montserrat'] text-[24px] font-bold text-black uppercase tracking-wide">
-                  <span className="text-[#5c5f60] font-light mr-2">{String(index + 1).padStart(2, "0")}</span>{group.title}
-                </h3>
-              </div>
-              <ul className="flex flex-col gap-4 mt-2">
-                {group.skills.map((skill) => (
-                  <li key={skill.name} className="font-['Inter'] text-[18px] text-black border-b border-[#dadada] pb-4 flex items-start gap-3">
-                    <span className="w-1 h-1 bg-black rotate-45 shrink-0 mt-[0.65em]" aria-hidden="true" />
-                    <span>{skill.name}</span>
-                  </li>
-                ))}
-              </ul>
+      <div className="skill-stage" data-skill-stage data-zone="dark" style={{ "--count": orderedGroups.length } as CSSProperties}>
+        <div className="skill-stage__pin">
+          <nav className="skill-stage__tabs" aria-label="Skill groups">
+            {orderedGroups.map((group, index) => (
+              <button key={group.title} type="button" data-skill-tab aria-label={group.title}>
+                <span aria-hidden="true">{index + 1}</span><span className="skill-stage__tab-name" aria-hidden="true">{group.title}</span>
+              </button>
+            ))}
+            <span className="skill-stage__rail" aria-hidden="true" />
+          </nav>
+
+          <div className="skill-stage__body">
+            <div className="skill-stage__count" aria-hidden="true">
+              <div>{orderedGroups.map((group, index) => <span key={group.title}>{index + 1}</span>)}</div>
             </div>
-          ))}
+            <div className="skill-stage__deck">
+              {orderedGroups.map((group) => (
+                <article key={group.title} data-skill-slide style={{ "--n": group.skills.length } as CSSProperties}>
+                  <div>
+                    <h3>{group.title}</h3>
+                    <ul>
+                      {group.skills.map((skill, index) => <li key={skill.name} style={{ "--i": index } as CSSProperties}>{skill.name}</li>)}
+                    </ul>
+                  </div>
+                  <SkillDiagram title={group.title} />
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
