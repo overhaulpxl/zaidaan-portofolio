@@ -55,11 +55,11 @@ export const projects: Project[] = [
   {
     slug: "aeralis",
     title: "Aeralis",
-    category: "Website & Discord Bot",
+    category: "Website & Discord Bots",
     filters: ["Websites", "Bots", "Community Systems"],
     status: "Active Development",
     description:
-      "The website and Discord bot of the Aeralis community, with Aeralis Orbit, a browser version of the community game.",
+      "The website, two Discord bots and browser game of the Aeralis community, formerly Way 2 Eternal. The site was redesigned in December 2026, in English and Indonesian.",
     role: "Website & Bot Development",
     technologies: ["Python", "discord.py", "Next.js", "TypeScript"],
     links: [
@@ -70,7 +70,60 @@ export const projects: Project[] = [
     published: true,
     sortOrder: 4,
   },
-  // Earlier work: archive only.
+  // Archive only.
+  {
+    slug: "aeralis-bot",
+    title: "Aeralis Bot",
+    category: "Discord Bot",
+    filters: ["Bots", "Automation", "Community Systems"],
+    status: "Active Development",
+    description:
+      "The community bot of the Aeralis server: the Astral Quest RPG, an in-game economy, giveaways and moderation, with a web dashboard for staff.",
+    role: "Bot & Dashboard Development",
+    technologies: ["Python", "discord.py", "PostgreSQL", "Next.js"],
+    featuredTechnologies: ["Python", "discord.py", "PostgreSQL"],
+    links: [
+      { label: "Read the Docs", href: "https://aeralis.site/docs" },
+    ],
+    featured: false,
+    published: true,
+    sortOrder: 5,
+  },
+  {
+    slug: "aeralis-escrow",
+    title: "Aeralis Escrow",
+    category: "Discord Bot",
+    filters: ["Bots", "Automation", "Community Systems"],
+    status: "Active Development",
+    description:
+      "A middleman bot for trading game accounts and items on Discord. Every deal runs in a private channel, and both sides can leave a verified vouch.",
+    role: "Bot & Dashboard Development",
+    technologies: ["TypeScript", "discord.js", "PostgreSQL", "Next.js"],
+    featuredTechnologies: ["TypeScript", "discord.js", "PostgreSQL"],
+    links: [
+      { label: "How It Works", href: "https://aeralis.site/marketplace" },
+    ],
+    featured: false,
+    published: true,
+    sortOrder: 6,
+  },
+  {
+    slug: "aeralis-orbit",
+    title: "Aeralis Orbit",
+    category: "Browser Game",
+    filters: ["Games", "Websites"],
+    status: "Active Development",
+    description:
+      "The Aeralis game in the browser, with the same hero and the same balance as in Discord.",
+    role: "Game & Web Development",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+    links: [
+      { label: "Play Orbit", href: "https://play.aeralis.site" },
+    ],
+    featured: false,
+    published: true,
+    sortOrder: 7,
+  },
   {
     slug: "norden-finance",
     title: "NORDEN Finance",
@@ -90,7 +143,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 5,
+    sortOrder: 8,
   },
   {
     slug: "norden",
@@ -111,7 +164,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 6,
+    sortOrder: 9,
   },
   {
     slug: "way-2-eternal-bot",
@@ -125,7 +178,7 @@ export const projects: Project[] = [
     technologies: ["Python", "discord.py", "aiosqlite", "Gemini API"],
     featured: false,
     published: true,
-    sortOrder: 7,
+    sortOrder: 10,
   },
   {
     slug: "mandalawangi-outbound",
@@ -145,7 +198,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 8,
+    sortOrder: 11,
   },
   {
     slug: "b1-prufung-training",
@@ -165,7 +218,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 9,
+    sortOrder: 12,
   },
   {
     slug: "middleman",
@@ -185,7 +238,7 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 10,
+    sortOrder: 13,
   },
   {
     slug: "mandalawangi-legacy",
@@ -205,6 +258,6 @@ export const projects: Project[] = [
     ],
     featured: false,
     published: true,
-    sortOrder: 11,
+    sortOrder: 14,
   },
 ];
