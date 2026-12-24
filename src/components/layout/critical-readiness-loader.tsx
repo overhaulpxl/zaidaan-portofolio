@@ -148,7 +148,7 @@ export function CriticalReadinessLoader() {
         <div className="editorial-loader__rule" aria-hidden="true" />
         <div className="editorial-loader__index">
           <div className="editorial-loader__title-mask">
-            <h1><span>PORTFOLIO</span> <span>INDEX</span></h1>
+            <p><span>PORTFOLIO</span> <span>INDEX</span></p>
           </div>
           <div className="editorial-loader__range" aria-hidden="true">{chapterNumber}</div>
         </div>

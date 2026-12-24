@@ -132,7 +132,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
                 {vouch.handle ? <span>{vouch.handle}</span> : null}
                 <span>{vouch.role || "Client"}</span>
                 {vouch.transactionNominal ? <span className="text-black">{vouch.transactionNominal}</span> : null}
-                <span>{new Date(vouch.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                <span>{new Date(vouch.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Jakarta" })}</span>
                 <span role="img" aria-label={`${vouch.rating} out of 5 stars`} className="flex text-black">
                   {[1, 2, 3, 4, 5].map((star) => star <= vouch.rating ? <FaStar key={star} className="size-3.5" /> : <FaRegStar key={star} className="size-3.5" />)}
                 </span>

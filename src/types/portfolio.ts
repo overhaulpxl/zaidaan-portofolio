@@ -162,11 +162,3 @@ export type Organization = {
   description?: string;
   sortOrder: number;
 };
-
-export type ProfilePhoto = {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  focalPoint?: string;
-};

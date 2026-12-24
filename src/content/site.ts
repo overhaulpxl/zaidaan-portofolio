@@ -2,7 +2,6 @@ export type SiteConfig = {
   url: string;
   name: string;
   applicationName: string;
-  positioning: string;
   location: {
     label: string;
     locality: string;
@@ -43,7 +42,6 @@ export const siteConfig: SiteConfig = {
   url: "https://zaidaan.my.id",
   name: "Zaidaan Zalfaa",
   applicationName: "Personal Portfolio",
-  positioning: "Customer Service, Operations & Digital Support",
   location: {
     label: "Cianjur, West Java, Indonesia",
     locality: "Cianjur",
@@ -53,7 +51,7 @@ export const siteConfig: SiteConfig = {
   locale: "en_US",
   language: "en",
   seo: {
-    title: "Zaidaan Zalfaa — Portfolio | Computer & Network Engineering Graduate & IS Student",
+    title: "Zaidaan Zalfaa — Web & Discord Bot Developer, Founder of NOIRÉL",
     description:
       "Portfolio of Zaidaan Zalfaa, founder of NOIRÉL. Web apps, Discord bots, automation, a Roblox game and 3D video, plus middleman transaction services.",
     keywords: [
