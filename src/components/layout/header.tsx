@@ -26,14 +26,12 @@ const MENU_LINKS = [
   { id: "/work", href: "/work", label: "Project archive", note: "Every project" },
 ];
 
+/** Two Zs, Zaidaan and Zalfaa, cut from one letter. */
 function LogoMark() {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#000000" />
-      <polygon points="13,13 29,13 13,43.4" fill="#ffffff" />
-      <polygon points="33.5,13 38.5,13 18.5,51 13.5,51" fill="#ffffff" />
-      <polygon points="41.5,13 46.5,13 26.5,51 21.5,51" fill="#ffffff" />
-      <polygon points="51,20.6 51,51 35,51" fill="#ffffff" />
+    <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+      <path d="M4 6H54L18 42H4L23 23H4Z" />
+      <path d="M60 58H10L46 22H60L41 41H60Z" />
     </svg>
   );
 }

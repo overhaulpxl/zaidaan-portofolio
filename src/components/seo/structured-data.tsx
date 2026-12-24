@@ -4,7 +4,7 @@ const personId = `${siteConfig.url}/#person`;
 const websiteId = `${siteConfig.url}/#website`;
 const profilePageId = `${siteConfig.url}/#profile-page`;
 const serviceId = `${siteConfig.url}/#middleman-service`;
-const portraitUrl = `${siteConfig.url}/images/zaidaan-portrait.jpg`;
+const portraitUrl = `${siteConfig.url}/images/zaidaan-zalfaa.jpg`;
 
 function buildStructuredData(whatsappVisible: boolean, contactEmail: string) {
   return {
@@ -15,7 +15,15 @@ function buildStructuredData(whatsappVisible: boolean, contactEmail: string) {
         "@id": personId,
         name: siteConfig.name,
         url: `${siteConfig.url}/`,
-        image: portraitUrl,
+        image: {
+          "@type": "ImageObject",
+          "@id": `${siteConfig.url}/#portrait`,
+          url: portraitUrl,
+          contentUrl: portraitUrl,
+          width: 1200,
+          height: 1200,
+          caption: siteConfig.name,
+        },
         description: siteConfig.seo.description,
         jobTitle: "Founder of NOIRÉL, Web & Discord Bot Developer",
         email: `mailto:${contactEmail}`,
@@ -99,6 +107,7 @@ function buildStructuredData(whatsappVisible: boolean, contactEmail: string) {
         url: `${siteConfig.url}/`,
         description: siteConfig.seo.description,
         inLanguage: siteConfig.language,
+        primaryImageOfPage: { "@id": `${siteConfig.url}/#portrait` },
         mainEntity: {
           "@id": personId,
         },
