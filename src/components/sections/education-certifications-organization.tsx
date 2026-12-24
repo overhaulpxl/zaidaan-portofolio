@@ -69,7 +69,7 @@ export async function EducationSection() {
             <ol className="flex flex-col list-none p-0 m-0">
               {orderedOrganizations.map((organization, index) => (
                 <li key={organization.name} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 py-6 border-b border-[#e2e2e2]">
-                  <span className="font-['Inter'] text-[11px] font-semibold text-[#5c5f60] pt-0.5">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] pt-0.5">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h4 className="font-['Inter'] text-[13px] font-bold uppercase text-black tracking-widest leading-snug mb-1.5">{organization.name}</h4>
                     <p className="font-['Inter'] text-[14px] text-[#5c5f60]">{organization.role}</p>

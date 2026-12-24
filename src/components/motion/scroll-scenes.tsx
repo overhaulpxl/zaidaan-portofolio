@@ -67,6 +67,10 @@ export function ScrollScenes() {
     let skew = 0;
     let pointerX = -9999;
     let pointerY = -9999;
+    // A single wave runs through the name when the page opens and on every return to the top.
+    const WAVE = 2400;
+    let waveStart = -WAVE;
+    let waveArmed = false;
 
     if (!reduced) root.classList.add("scroll-scenes");
 
@@ -131,10 +135,15 @@ export function ScrollScenes() {
 
       // 00: the name thins letter by letter and its lines part; the pointer thins letters it passes.
       const heroRect = hero ? boxOf(hero) : undefined;
+      if (scrollY > viewport) waveArmed = true;
       if (heroRect && heroRect.bottom > 0 && heroLines.length) {
         // Done by the time the name reaches the header.
         const nameTop = heroLines[0].parentElement!.getBoundingClientRect().top + scrollY;
         const progress = clamp(scrollY / Math.max(200, nameTop - 40));
+        if (waveArmed && scrollY < 4) startWave();
+        const wave = (performance.now() - waveStart) / WAVE;
+        const letterCount = heroLetters.flat().length;
+        let position = 0;
         heroLines.forEach((line, lineIndex) => {
           line.style.transform = `translate3d(${(progress * (lineIndex ? 14 : -5)).toFixed(2)}vw,0,0)`;
           const letters = heroLetters[lineIndex];
@@ -144,9 +153,12 @@ export function ScrollScenes() {
             const distance = Math.hypot(pointerX - box.left - box.width / 2, pointerY - box.top - box.height / 2);
             const near = clamp(1 - distance / 240);
             const byScroll = clamp(progress * 2 - (index / letters.length) * 0.8);
-            setWeight(letter, 1 - Math.max(byScroll, near * near * (3 - 2 * near)));
+            const byWave = wave < 1 ? smooth(clamp(1 - Math.abs(wave * 1.6 - 0.3 - position / letterCount) / 0.3)) : 0;
+            position += 1;
+            setWeight(letter, 1 - Math.max(byScroll, byWave, smooth(near)));
           });
         });
+        if (wave < 1) request();
       }
 
       // 01: the portrait opens and the text fills with ink.
@@ -336,6 +348,19 @@ export function ScrollScenes() {
       scrollTo({ top: scrollY + stage.getBoundingClientRect().top + (travel * (index + 0.7)) / tabs.length });
     };
 
+    const startWave = () => {
+      waveArmed = false;
+      waveStart = performance.now();
+      request();
+    };
+    const intro = new MutationObserver(() => {
+      if (!root.classList.contains("intro-complete")) return;
+      intro.disconnect();
+      startWave();
+    });
+    if (root.classList.contains("intro-complete")) startWave();
+    else intro.observe(root, { attributes: true, attributeFilter: ["class"] });
+
     tabs.forEach((tab) => tab.addEventListener("click", onTab));
     addEventListener("scroll", request, { passive: true });
     addEventListener("resize", measure, { passive: true });
@@ -344,9 +369,15 @@ export function ScrollScenes() {
     if (finePointer && !reduced) toolSection?.addEventListener("pointerover", onToolHover);
     stack?.addEventListener("focusin", onFocus);
     measure();
-    document.fonts?.ready.then(measure);
+    document.fonts?.ready.then(() => {
+      measure();
+      // The scenes make the page taller, so a link such as /#contact has to be followed again.
+      const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+      if (location.hash && entry?.type === "navigate") document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    });
 
     return () => {
+      intro.disconnect();
       tabs.forEach((tab) => tab.removeEventListener("click", onTab));
       removeEventListener("scroll", request);
       removeEventListener("resize", measure);

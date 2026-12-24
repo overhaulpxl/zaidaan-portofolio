@@ -83,7 +83,8 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
   const defaultSettings: SiteSettings = {
     availability: "Available for Select Opportunities",
     totalProofs: 2451,
-    whatsappVisible: true,
+    // Without the database, never show a number the owner may have hidden.
+    whatsappVisible: false,
     contactEmail: "me@zaidaan.my.id",
   };
 

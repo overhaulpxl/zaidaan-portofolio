@@ -66,3 +66,9 @@
   .skill-stage__count > div { transform: translateY(calc(var(--beat, 0) * -1em)); transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
   .skill-stage__count span { display: block; height: 1em; }
 }
+/* Phone on its side: the longest list has to fit under the header. */
+@media (max-height: 480px) {
+  .scroll-scenes .skill-stage__pin { padding-top: 4.25rem; padding-bottom: .75rem; }
+  .skill-stage h3 { font-size: 1.5rem; }
+  .skill-stage ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; margin-top: .5rem; }
+}

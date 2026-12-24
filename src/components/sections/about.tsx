@@ -20,7 +20,7 @@ export function AboutSection() {
         <div className="lg:hidden mb-8">
           <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] tracking-widest uppercase">CHAPTER 01</span>
           <div className="h-px w-full bg-black mt-2 mb-4" />
-          <span className="font-['Montserrat'] text-[24px] font-semibold text-black uppercase tracking-wide">IDENTITY</span>
+          <p data-scroll-heading className="font-['Montserrat'] text-[clamp(44px,13vw,120px)] font-black uppercase leading-[1] tracking-[-0.03em] text-black"><ScrollLetters text="IDENTITY" /></p>
         </div>
 
         <div data-portrait className="aspect-[3/4] min-w-0 w-full max-w-full flex justify-center lg:justify-end items-center relative mb-10 lg:mb-0 lg:sticky lg:top-28 lg:max-h-[calc(100svh-9rem)]">

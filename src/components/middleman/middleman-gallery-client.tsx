@@ -238,7 +238,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <div className="flex items-center gap-4">
             <FaDiscord className="size-6 shrink-0" aria-hidden="true" />
             <div>
-              <span className="block font-['Inter'] text-[11px] font-semibold uppercase tracking-widest text-[#5c5f60] group-hover:text-[#a0a0a0]">
+              <span className="block font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#5c5f60] group-hover:text-[#a0a0a0]">
                 DISCORD · KNOWN AS
               </span>
               <span className="block font-['Inter'] text-[19px] font-extrabold tracking-wide">
@@ -255,7 +255,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 <FaCheck className="size-3.5" /> COPIED
               </span>
             ) : (
-              <span className="font-['Inter'] text-[11px] font-bold uppercase tracking-wider text-[#5c5f60] group-hover:text-white">
+              <span className="font-['Inter'] text-[12px] font-bold uppercase tracking-wider text-[#5c5f60] group-hover:text-white">
                 COPY USERNAME
               </span>
             )}
@@ -272,7 +272,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
           <div className="flex items-center gap-4">
             <FaFacebook className="size-6 shrink-0" aria-hidden="true" />
             <div>
-              <span className="block font-['Inter'] text-[11px] font-semibold uppercase tracking-widest text-[#5c5f60] group-hover:text-[#a0a0a0]">
+              <span className="block font-['Inter'] text-[12px] font-semibold uppercase tracking-widest text-[#5c5f60] group-hover:text-[#a0a0a0]">
                 FACEBOOK
               </span>
               <span className="block font-['Inter'] text-[15px] font-bold tracking-wide">
@@ -280,7 +280,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
               </span>
             </div>
           </div>
-          <span className="font-['Inter'] text-[11px] font-bold uppercase tracking-wider text-[#5c5f60] group-hover:text-white">
+          <span className="font-['Inter'] text-[12px] font-bold uppercase tracking-wider text-[#5c5f60] group-hover:text-white">
             OPEN PROFILE
           </span>
         </a>
@@ -404,7 +404,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
             type="button"
             onClick={() => handleMonthChange("ALL")}
             aria-pressed={selectedMonth === "ALL"}
-            className={`px-3 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
+            className={`px-3 py-1.5 font-['Inter'] text-[12px] sm:text-[12px] font-bold uppercase tracking-widest border border-black transition-colors ${
               selectedMonth === "ALL" ? "bg-black text-white" : "bg-transparent text-black hover:bg-[#e9ecef]"
             }`}
           >
@@ -422,7 +422,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 disabled={isDisabled}
                 onClick={() => handleMonthChange(m.num)}
                 aria-pressed={isSelected}
-                className={`px-2.5 sm:px-3 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-bold uppercase tracking-widest border transition-colors ${
+                className={`px-2.5 sm:px-3 py-1.5 font-['Inter'] text-[12px] sm:text-[12px] font-bold uppercase tracking-widest border transition-colors ${
                   isSelected
                     ? "border-black bg-black text-white"
                     : isDisabled
@@ -488,12 +488,12 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#e9ecef] select-none">
                   <div className="absolute top-2 right-2 z-10 flex flex-col gap-1 items-end">
                     {item.category === "international" && (
-                      <span className="border border-black bg-black px-1.5 py-0.5 font-['Inter'] text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <span className="border border-black bg-black px-1.5 py-0.5 font-['Inter'] text-[12px] font-bold uppercase tracking-wider text-white shadow-sm">
                         INTL
                       </span>
                     )}
                     {item.highValue && (
-                      <span className="border border-black bg-white px-1.5 py-0.5 font-['Inter'] text-[10px] font-bold uppercase tracking-wider text-black shadow-sm">
+                      <span className="border border-black bg-white px-1.5 py-0.5 font-['Inter'] text-[12px] font-bold uppercase tracking-wider text-black shadow-sm">
                         HIGH NOMINAL
                       </span>
                     )}
@@ -511,7 +511,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                       loading="lazy"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center p-4 text-center font-['Inter'] text-[11px] text-[#5c5f60]">
+                    <div className="flex h-full w-full items-center justify-center p-4 text-center font-['Inter'] text-[12px] text-[#5c5f60]">
                       PROOF ARCHIVE
                     </div>
                   )}
@@ -524,9 +524,9 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                     onDragStart={blockImageInteraction}
                   />
                 </div>
-                <div className="mt-2 flex items-center justify-between text-[11px] font-['Inter'] font-semibold text-[#5c5f60]">
+                <div className="mt-2 flex items-center justify-between text-[12px] font-['Inter'] font-semibold text-[#5c5f60]">
                   <span className="truncate">{dateDisplay}</span>
-                  <span className="text-[11px] text-[#5c5f60]">VIEW</span>
+                  <span className="text-[12px] text-[#5c5f60]">VIEW</span>
                 </div>
               </button>
             );
@@ -562,12 +562,12 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                     PROOFS [{activeIndex + 1} / {filteredItems.length}]
                   </span>
                   {activeItem.category === "international" && (
-                    <span className="border border-white/40 bg-white text-black px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shrink-0">
+                    <span className="border border-white/40 bg-white text-black px-2 py-0.5 text-[12px] sm:text-[12px] font-bold uppercase tracking-wider shrink-0">
                       INTERNATIONAL
                     </span>
                   )}
                   {activeItem.highValue && (
-                    <span className="border border-white/40 bg-white text-black px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider shrink-0">
+                    <span className="border border-white/40 bg-white text-black px-2 py-0.5 text-[12px] sm:text-[12px] font-bold uppercase tracking-wider shrink-0">
                       HIGH NOMINAL
                     </span>
                   )}
@@ -578,7 +578,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                 <button
                   type="button"
                   onClick={closeLightbox}
-                  className="flex items-center gap-2 border border-[#4a4a4a] px-3.5 py-1.5 font-['Inter'] text-[11px] sm:text-[12px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-black shrink-0 cursor-pointer"
+                  className="flex items-center gap-2 border border-[#4a4a4a] px-3.5 py-1.5 font-['Inter'] text-[12px] sm:text-[12px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-black shrink-0 cursor-pointer"
                   aria-label="Close image viewer"
                 >
                   <FaTimes className="size-3.5" /> CLOSE<span className="hidden sm:inline">[ESC]</span>
@@ -613,7 +613,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
                   {imageLoading && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
                       <div className="size-7 animate-spin rounded-full border-2 border-white/20 border-t-white" />
-                      <span className="font-['Inter'] text-[10px] uppercase tracking-widest text-[#a8a8a8]">
+                      <span className="font-['Inter'] text-[12px] uppercase tracking-widest text-[#a8a8a8]">
                         LOADING EVIDENCE...
                       </span>
                     </div>
@@ -658,7 +658,7 @@ export function MiddlemanGalleryClient({ items, totalCount: initialTotalCount }:
               </div>
 
               {/* Bottom Bar */}
-              <div className="flex items-center justify-between border-t border-[#2c2c2c] px-4 py-2.5 sm:px-6 sm:py-3 text-[11px] font-['Inter'] text-[#a8a8a8] bg-black">
+              <div className="flex items-center justify-between border-t border-[#2c2c2c] px-4 py-2.5 sm:px-6 sm:py-3 text-[12px] font-['Inter'] text-[#a8a8a8] bg-black">
                 <span className="truncate">PROTECTED BY WATERMARK · SENSITIVE DATA REDACTED</span>
                 <span className="hidden sm:inline shrink-0">USE ARROW KEYS [← / →] TO NAVIGATE</span>
               </div>

@@ -11,3 +11,8 @@
 .scroll-scenes .edu-stage__track { display: flex; width: max-content; gap: 0; will-change: transform; }
 .scroll-scenes .edu-stage article { width: min(80vw, 60rem); padding-right: 4vw; }
 .scroll-scenes .edu-stage h3 { margin-right: -4vw; padding-right: 4vw; }
+/* Phone on its side: year and description share one screen. */
+@media (max-height: 480px) {
+  .scroll-scenes .edu-stage__pin { padding-top: 4.25rem; padding-bottom: .75rem; }
+  .scroll-scenes .edu-stage__year { font-size: 5rem; }
+}

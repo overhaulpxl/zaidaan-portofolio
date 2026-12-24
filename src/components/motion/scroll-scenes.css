@@ -1,6 +1,8 @@
 .scroll-letters { white-space: nowrap; }
 .scroll-letters [data-letter] { display: inline-block; text-align: center; }
 [data-hero-shift] { display: block; }
+.hero-value { margin-top: .35rem; font-family: var(--font-display); font-weight: 900; font-size: clamp(1.25rem, 3.6vw, 2rem); line-height: 1.2; letter-spacing: -.015em; overflow-wrap: anywhere; }
+@media (min-width: 1024px) { .hero-value { font-size: clamp(1.125rem, 1.5vw, 1.625rem); } }
 
 /* 01: portrait */
 .scroll-scenes [data-portrait] > div {
@@ -137,9 +139,13 @@ html:has(dialog[open]) { overflow: hidden; }
     [data-hero-context] > div > div:nth-child(2), [data-archive-rail] > div:nth-child(2) { --out: 5vw; }
     [data-hero-context] > div > div:nth-child(3), [data-archive-rail] > div:nth-child(3) { --out: 9vw; }
     .drift-out { --out: -3vw; }
+    .hero-value { animation: hero-value linear both; animation-timeline: scroll(root); animation-range: 0 45vh; }
+    @keyframes hero-value { from { font-variation-settings: "wght" 900; } to { font-variation-settings: "wght" 200; } }
     @keyframes drift-out { to { translate: var(--out, 2vw) 0; } }
 
     .proof-image { animation: proof-drift linear both; animation-timeline: view(); animation-range: cover; }
     @keyframes proof-drift { from { transform: translate3d(0, -3.5%, 0) scale(1.08); } to { transform: translate3d(0, 3.5%, 0) scale(1.08); } }
   }
 }
+
+@media (max-height: 480px) { .site-header { padding-block: .5rem; } }

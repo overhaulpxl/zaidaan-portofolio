@@ -4,10 +4,10 @@ import { ScrollLetters } from "@/components/motion/scroll-letters";
 
 export function HeroSection() {
   return (
-    <section id="home" data-weight-scene className="relative w-full min-h-[90vh] lg:min-h-screen px-[5vw] pt-32 pb-24 lg:pt-40 lg:pb-40 flex items-center overflow-hidden">
-      <div data-hero-content className="grid min-w-0 max-w-full grid-cols-12 gap-6 md:gap-[2rem] items-end w-full">
+    <section id="home" data-weight-scene className="relative w-full min-h-[100svh] px-[5vw] pt-32 pb-12 lg:pt-40 lg:pb-40 flex lg:items-center overflow-hidden">
+      <div data-hero-content className="grid min-w-0 max-w-full grid-cols-12 content-between gap-6 md:gap-[2rem] items-end w-full">
         <div data-hero-name className="col-span-12 min-w-0 w-full max-w-[90vw] lg:max-w-none lg:col-span-8 flex flex-col gap-6">
-          <h1 className="font-['Montserrat'] text-[48px] md:text-[80px] lg:text-[120px] font-black leading-[0.9] tracking-[-0.04em] text-black uppercase break-words [transform-style:preserve-3d]">
+          <h1 className="font-['Montserrat'] text-[17.5vw] lg:text-[clamp(110px,10.8vw,210px)] font-black leading-[0.86] tracking-[-0.04em] text-black uppercase break-words [transform-style:preserve-3d]">
             <span data-hero-line="1"><span data-hero-shift><ScrollLetters text="ZAIDAAN" /></span></span>{" "}
             <span data-hero-line="2"><span data-hero-shift><ScrollLetters text="ZALFAA" /></span></span>
           </h1>
@@ -30,17 +30,17 @@ export function HeroSection() {
             <div className="flex flex-col gap-2">
               <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest">Context</span>
               <div className="h-px w-full bg-black" />
-              <span className="font-['Inter'] text-[18px] text-black mt-2">{siteConfig.applicationName.toUpperCase()}</span>
+              <span className="hero-value">{siteConfig.applicationName.toUpperCase()}</span>
             </div>
             <div className="flex flex-col gap-2">
               <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest">Focus</span>
               <div className="h-px w-full bg-black" />
-              <p className="max-w-full break-words font-['Inter'] text-[18px] text-black mt-2">{profile.headline}</p>
+              <p className="hero-value">{profile.headline}</p>
             </div>
             <div className="flex flex-col gap-2">
               <span className="font-['Inter'] text-[12px] font-semibold text-[#5c5f60] uppercase tracking-widest">Location</span>
               <div className="h-px w-full bg-black" />
-              <p className="max-w-full break-words font-['Inter'] text-[18px] text-black mt-2">{siteConfig.location.label}</p>
+              <p className="hero-value">{siteConfig.location.label}</p>
             </div>
           </div>
         </div>

@@ -62,7 +62,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
       {/* Header Rail */}
       <div className="flex flex-col gap-8 lg:sticky lg:top-32 lg:self-start">
         <div>
-          <span className="font-['Inter'] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5c5f60] block mb-2">
+          <span className="font-['Inter'] text-[12px] font-semibold uppercase tracking-[0.2em] text-[#5c5f60] block mb-2">
             COMMUNITY REPUTATION · CLIENT FEEDBACK
           </span>
           <h2 className="font-['Montserrat'] text-[32px] md:text-[clamp(40px,4.2vw,64px)] font-black uppercase leading-[1] tracking-tight">
@@ -82,7 +82,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
             </div>
             <div className="border-l border-black pl-3 text-left">
               <span className="font-['Montserrat'] text-[16px] font-black block leading-none">{avgRating} / 5.0</span>
-              <span className="font-['Inter'] text-[11px] font-bold text-[#5c5f60] uppercase tracking-wider block mt-0.5">
+              <span className="font-['Inter'] text-[12px] font-bold text-[#5c5f60] uppercase tracking-wider block mt-0.5">
                 {initialVouches.length} VERIFIED VOUCHES
               </span>
             </div>
@@ -169,7 +169,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-black pb-4 mb-6">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#5c5f60] block">
+                <span className="text-[12px] font-bold uppercase tracking-widest text-[#5c5f60] block">
                   TRANSACTION TESTIMONIAL
                 </span>
                 <h3 className="font-['Montserrat'] text-[22px] font-black uppercase">SUBMIT VOUCH</h3>
@@ -234,7 +234,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
 
                 {/* Rating Stars Selection */}
                 <div>
-                  <span id="vouch-rating" className="block text-[11px] font-bold uppercase tracking-wider mb-2">
+                  <span id="vouch-rating" className="block text-[12px] font-bold uppercase tracking-wider mb-2">
                     Rating *
                   </span>
                   <div role="group" aria-labelledby="vouch-rating" className="flex items-center gap-2">
@@ -260,7 +260,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="vouch-name" className="block text-[11px] font-bold uppercase tracking-wider mb-1">
+                    <label htmlFor="vouch-name" className="block text-[12px] font-bold uppercase tracking-wider mb-1">
                       Your Name / Display Name *
                     </label>
                     <input
@@ -272,7 +272,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
                     />
                   </div>
                   <div>
-                    <label htmlFor="vouch-handle" className="block text-[11px] font-bold uppercase tracking-wider mb-1">
+                    <label htmlFor="vouch-handle" className="block text-[12px] font-bold uppercase tracking-wider mb-1">
                       Your Contact (Discord / Facebook)
                     </label>
                     <input
@@ -286,7 +286,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="vouch-role" className="block text-[11px] font-bold uppercase tracking-wider mb-1">
+                    <label htmlFor="vouch-role" className="block text-[12px] font-bold uppercase tracking-wider mb-1">
                       Transaction Role
                     </label>
                     <select
@@ -302,7 +302,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="vouch-transaction_nominal" className="block text-[11px] font-bold uppercase tracking-wider mb-1">
+                    <label htmlFor="vouch-transaction_nominal" className="block text-[12px] font-bold uppercase tracking-wider mb-1">
                       Transaction Nominal (Optional)
                     </label>
                     <input
@@ -315,7 +315,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
                 </div>
 
                 <div>
-                  <label htmlFor="vouch-comment" className="block text-[11px] font-bold uppercase tracking-wider mb-1">
+                  <label htmlFor="vouch-comment" className="block text-[12px] font-bold uppercase tracking-wider mb-1">
                     Your Review / Testimonial *
                   </label>
                   <textarea
@@ -329,7 +329,7 @@ export function MiddlemanVouches({ initialVouches }: Props) {
                 </div>
 
                 {/* Moderation Notice */}
-                <div className="border border-black bg-neutral-100 p-3 text-[11px] text-[#5c5f60]">
+                <div className="border border-black bg-neutral-100 p-3 text-[12px] text-[#5c5f60]">
                   <strong>Moderation Policy:</strong> All reviews are held in a queue and approved manually in the console to prevent impersonation and spam.
                 </div>
 
