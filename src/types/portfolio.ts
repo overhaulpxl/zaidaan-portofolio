@@ -77,7 +77,8 @@ export type SkillItem = {
 export type ToolCategory =
   | "Operations"
   | "Development"
-  | "Networking"
+  | "Cloud & Networking"
+  | "Game & 3D"
   | "Creative"
   | "AI & Automation";
 
@@ -103,7 +104,19 @@ export type ToolIconKey =
   | "codex"
   | "claude"
   | "gemini"
-  | "antigravity";
+  | "antigravity"
+  | "typescript"
+  | "react"
+  | "nodejs"
+  | "tailwind"
+  | "postgresql"
+  | "docker"
+  | "cloudflare"
+  | "vercel"
+  | "roblox-studio"
+  | "lua"
+  | "blender"
+  | "threejs";
 
 export type ToolGroup = {
   title: string;
@@ -113,7 +126,7 @@ export type ToolGroup = {
 
 export type Tool = {
   name: string;
-  iconKey?: ToolIconKey;
+  iconKey: ToolIconKey;
   sortOrder: number;
 };
 

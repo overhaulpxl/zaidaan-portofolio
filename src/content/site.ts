@@ -52,9 +52,12 @@ export const siteConfig: SiteConfig = {
   seo: {
     title: "Zaidaan Zalfaa — Portfolio | Computer & Network Engineering Graduate & IS Student",
     description:
-      "Personal portfolio of Zaidaan Zalfaa, Computer & Network Engineering graduate from SMKN 1 Pacet and Information Systems undergraduate at Universitas Terbuka, featuring middleman transaction services, digital products, community operations, and automation.",
+      "Portfolio of Zaidaan Zalfaa, founder of NOIRÉL. Web apps, Discord bots, automation, a Roblox game and 3D video, plus middleman transaction services.",
     keywords: [
       "Zaidaan Zalfaa",
+      "NOIRÉL",
+      "web developer",
+      "Discord bot developer",
       "SMKN 1 Pacet",
       "Universitas Terbuka",
       "Computer and Network Engineering",

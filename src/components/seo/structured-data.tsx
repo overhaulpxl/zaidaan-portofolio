@@ -17,9 +17,10 @@ function buildStructuredData(whatsappVisible: boolean, contactEmail: string) {
         url: `${siteConfig.url}/`,
         image: portraitUrl,
         description: siteConfig.seo.description,
-        jobTitle: "Customer Service, Community Operations & Digital Support Specialist",
+        jobTitle: "Founder of NOIRÉL, Web & Discord Bot Developer",
         email: `mailto:${contactEmail}`,
         ...(whatsappVisible ? { telephone: siteConfig.contact.phoneDisplay } : {}),
+        worksFor: { "@type": "Organization", name: "NOIRÉL", url: "https://noirel.site" },
         alumniOf: [
           {
             "@type": "EducationalOrganization",
@@ -63,6 +64,8 @@ function buildStructuredData(whatsappVisible: boolean, contactEmail: string) {
           "Next.js",
           "TypeScript",
           "Discord Bot Development",
+          "Roblox Game Development",
+          "3D Video Production",
         ],
       },
       {

@@ -1,10 +1,23 @@
+import type { ComponentType } from "react";
 import {
+  SiBlender,
   SiClaude,
+  SiCloudflare,
   SiCloudinary,
   SiDiscord,
+  SiDocker,
   SiGooglegemini,
+  SiLua,
   SiMikrotik,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiRobloxstudio,
+  SiTailwindcss,
   SiTelegram,
+  SiThreedotjs,
+  SiTypescript,
+  SiVercel,
   SiWhatsapp,
 } from "react-icons/si";
 import {
@@ -18,6 +31,8 @@ import {
   TbBrandSupabase,
   TbBrandVscode,
 } from "react-icons/tb";
+import { toolGroups } from "@/content/tools";
+import type { ToolIconKey } from "@/types/portfolio";
 
 function WinboxIcon({ className }: { className?: string }) {
   return (
@@ -72,7 +87,46 @@ function AntigravityIcon({ className }: { className?: string }) {
   );
 }
 
+const toolIcons: Record<ToolIconKey, ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
+  discord: SiDiscord,
+  telegram: SiTelegram,
+  whatsapp: SiWhatsapp,
+  "microsoft-office": TbBrandOffice,
+  "visual-studio-code": TbBrandVscode,
+  github: TbBrandGithub,
+  python: TbBrandPython,
+  nextjs: TbBrandNextjs,
+  supabase: TbBrandSupabase,
+  cloudinary: SiCloudinary,
+  mikrotik: SiMikrotik,
+  winbox: WinboxIcon,
+  "after-effects": TbBrandAdobeAfterEffect,
+  photoshop: TbBrandAdobePhotoshop,
+  affinity: AffinityIcon,
+  canva: CanvaIcon,
+  capcut: CapCutIcon,
+  chatgpt: TbBrandOpenai,
+  codex: CodexIcon,
+  claude: SiClaude,
+  gemini: SiGooglegemini,
+  antigravity: AntigravityIcon,
+  typescript: SiTypescript,
+  react: SiReact,
+  nodejs: SiNodedotjs,
+  tailwind: SiTailwindcss,
+  postgresql: SiPostgresql,
+  docker: SiDocker,
+  cloudflare: SiCloudflare,
+  vercel: SiVercel,
+  "roblox-studio": SiRobloxstudio,
+  lua: SiLua,
+  blender: SiBlender,
+  threejs: SiThreedotjs,
+};
+
 export function ToolsSection() {
+  const orderedGroups = [...toolGroups].sort((a, b) => a.sortOrder - b.sortOrder);
+
   return (
     <section id="tools" className="w-full px-[5vw] py-14 lg:py-20 relative grid grid-cols-12 gap-6 md:gap-[2rem]">
       {/* Content Area */}
@@ -89,98 +143,24 @@ export function ToolsSection() {
 
         {/* Typographic Matrix */}
         <div className="w-full border-t border-[#000000]">
-          
-          {/* Category: OPERATIONS */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">OPERATIONS</h3>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 min-[360px]:gap-8">
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiDiscord className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Discord</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiTelegram className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Telegram</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiWhatsapp className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> WhatsApp</li>
-                <li className="flex min-w-0 items-center gap-1 min-[360px]:gap-3"><TbBrandOffice className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /><span className="min-w-0 max-w-[5rem] min-[360px]:max-w-none leading-tight">Microsoft Office</span></li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Category: DEVELOPMENT */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">DEVELOPMENT</h3>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 min-[360px]:gap-8">
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandVscode className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> VS Code</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandGithub className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> GitHub</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandPython className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Python</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandNextjs className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Next.js</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandSupabase className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Supabase</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiCloudinary className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Cloudinary</li>
+          {orderedGroups.map((group) => (
+            <div key={group.title} className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
+              <div className="md:col-span-4 lg:col-span-3">
+                <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">{group.title}</h3>
+              </div>
+              <ul className="md:col-span-8 lg:col-span-9 grid content-start grid-cols-2 lg:grid-cols-3 gap-x-2 min-[360px]:gap-x-8 gap-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
+                {[...group.tools].sort((a, b) => a.sortOrder - b.sortOrder).map((tool) => {
+                  const Icon = toolIcons[tool.iconKey];
+                  return (
+                    <li key={tool.name} className="flex min-w-0 items-center gap-1 min-[360px]:gap-3">
+                      <Icon className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden />
+                      <span className="min-w-0 leading-tight">{tool.name}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
-          </div>
-
-          {/* Category: NETWORKING */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">NETWORKING</h3>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 min-[360px]:gap-8">
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiMikrotik className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> MikroTik</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><WinboxIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> Winbox</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Category: CREATIVE */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">CREATIVE</h3>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 min-[360px]:gap-8">
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandAdobeAfterEffect className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Adobe After Effects</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandAdobePhotoshop className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Adobe Photoshop</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><AffinityIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> Affinity by Canva</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><CanvaIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> Canva</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><CapCutIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> CapCut</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Category: AI & AUTOMATION */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-[2rem] py-10 border-b border-[#000000] group hover:bg-[#f3f3f4] transition-colors -mx-[5vw] px-[5vw] md:mx-0 md:px-0">
-            <div className="md:col-span-4 lg:col-span-3">
-              <h3 className="font-['Montserrat'] text-[24px] font-bold text-[#000000] uppercase">AI & AUTOMATION</h3>
-            </div>
-            <div className="md:col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-2 min-[360px]:gap-8">
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><TbBrandOpenai className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> ChatGPT</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><CodexIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> Codex</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiClaude className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Claude</li>
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><SiGooglegemini className="size-[18px] shrink-0 min-[360px]:size-5" aria-hidden="true" /> Gemini</li>
-              </ul>
-              <ul className="space-y-4 font-['Inter'] text-[14px] min-[360px]:text-[16px] text-[#1a1c1c]">
-                <li className="flex items-center gap-1 min-[360px]:gap-3"><AntigravityIcon className="size-[18px] shrink-0 min-[360px]:size-5" /> Antigravity</li>
-              </ul>
-            </div>
-          </div>
-
+          ))}
         </div>
       </div>
       
