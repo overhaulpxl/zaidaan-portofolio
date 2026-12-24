@@ -72,12 +72,6 @@ export const projects: Project[] = [
       "A Discord community bot combining AI-powered interactions, RPG and economy systems, community utilities, and structured transaction workflows.",
     role: "Bot Development & System Maintenance",
     technologies: ["Python", "discord.py", "aiosqlite", "Gemini API"],
-    links: [
-      {
-        label: "View Repository",
-        href: "https://github.com/overhaulpxl/w2ebot",
-      }
-    ],
     featured: true,
     published: true,
     sortOrder: 4,

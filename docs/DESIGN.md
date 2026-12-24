@@ -492,9 +492,7 @@ Description:
 
 > A Discord community bot combining AI-powered interactions, RPG and economy systems, community utilities, and structured transaction workflows.
 
-Action:
-
-`VIEW REPOSITORY` → `https://github.com/overhaulpxl/w2ebot`
+Action: none. The repository is private.
 
 #### Middleman
 
@@ -895,7 +893,7 @@ Use the same card component DNA in a single column. Do not switch to a plain lis
 ### Actions
 
 - NORDEN → `View Repository` → `https://github.com/overhaulpxl/norden`
-- Way 2 Eternal Bot → `View Repository` → `https://github.com/overhaulpxl/w2ebot`
+- Way 2 Eternal Bot → no action (private repository)
 - Middleman → `Open Instagram` → `https://instagram.com/zaidaan.middleman`
 - Mandalawangi Outbound → `Visit Website` → `https://mandalawangioutbound.com`
 - NORDEN Finance → `Visit Website` → `https://nordenfinance.vercel.app/`
